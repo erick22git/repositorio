@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[EXTRA]**
 
+**Programa:** Visual Studio (morado) → *Archivo → Abrir → Proyecto o solución* → el `.sln` ([paso a paso](../../GUIA-PROGRAMAS.md#3-visual-studio-el-morado-soap-asmx-y-windows-forms)).
+
 Para no perder tiempo con *Nuevo proyecto* en el examen: doble clic en el `.sln` y listo. Son **.NET Framework 4.7.2** (lo que usa el docente) y **no necesitan NuGet ni internet**.
 
 | Carpeta | Qué es | Abre | Puerto |

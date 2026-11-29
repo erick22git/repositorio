@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[EXTRA]**
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase → `Shift + F6` ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 Ventana que consume REST y GraphQL. No necesita librerías ni diseñador.
 
 ## Pasos

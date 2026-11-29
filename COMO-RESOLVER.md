@@ -6,9 +6,10 @@ Esta es la receta general. Los ejercicios resueltos son **ejemplos** de esta rec
 
 ## Paso 0 · Primeros 5 minutos (antes de escribir código)
 1. **Clonar** la guía: `git clone https://github.com/erick22git/repositorio C:\guia`.
-2. Preguntar al docente si se puede usar internet un rato para instalar → [Camino A o B](00-preparacion/sin-internet/README.md#qué-camino-uso-decidirlo-al-empezar-el-examen).
-3. Encender **XAMPP → Apache y MySQL**.
-4. Crear en `C:\examen` los proyectos base que vas a necesitar (`nuevo-laravel.bat`, `nuevo-node.bat`).
+2. Ver en qué programa va cada pieza: [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md).
+3. Preguntar al docente si se puede usar internet un rato para instalar → [Camino A o B](00-preparacion/sin-internet/README.md#qué-camino-uso-decidirlo-al-empezar-el-examen).
+4. Encender **XAMPP → Apache y MySQL**.
+5. Crear en `C:\examen` los proyectos base que vas a necesitar (`nuevo-laravel.bat`, `nuevo-node.bat`).
 
 ## Paso 1 · Leer el enunciado y dibujar
 Subraya **cada programa** y **con qué tecnología habla**. Dibuja cajas y flechas en una hoja:
@@ -38,6 +39,7 @@ Por cada caja, responde:
 | SOAP en **Java**, GraphQL en Laravel, REST en Node | [8 cotizaciones](ejercicios/8-cotizaciones/README.md) |
 | SOAP + REST + GraphQL + web + Forms todo junto | [4 multas](ejercicios/4-multas/README.md), [5 hotel](ejercicios/5-reservas-hotel/README.md) |
 | Sockets / RMI / JGroups | [1](ejercicios/1-sockets/README.md), [2](ejercicios/2-rmi-sockets/README.md), [3](ejercicios/3-pago-en-linea/README.md), [7](ejercicios/7-jgroups/README.md) |
+| **Todos los temas juntos** (TCP, UDP, RMI, JGroups, REST+JWT, GraphQL, SOAP, clientes) | [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
 
 Si no hay uno igual: arma cada caja con su **plantilla** (tabla del [índice](README.md#me-piden--voy-a)).
 
@@ -72,6 +74,51 @@ Si no hay uno igual: arma cada caja con su **plantilla** (tabla del [índice](RE
 | El otro servicio no responde | 502/503 o mensaje | "El servicio X no responde" (`try/catch`) |
 
 Ejemplos de cada uno ya resueltos: cupo → [11](ejercicios/11-inscripciones/README.md); asiento vendido → [9](ejercicios/9-transporte/README.md); horario ocupado → [10](ejercicios/10-clinica/README.md); roles → [12](ejercicios/12-elecciones/README.md); saldo → [3](ejercicios/3-pago-en-linea/README.md), [logica](logica/README.md#laravel-débito-y-abono).
+
+## Examen de TODOS los temas: ¿por dónde empiezo?
+
+Ejemplo completo resuelto con este orden: [ejercicio 13 (biblioteca)](ejercicios/13-integrador-biblioteca/README.md).
+
+### Regla 1 · Separa el examen en dos bloques que no dependen entre sí
+| Bloque | Temas | Programa |
+|---|---|---|
+| **A · Java** | Socket TCP, socket UDP, RMI, JGroups | NetBeans |
+| **B · Servicios web** | REST, JWT, GraphQL, SOAP, clientes web / Forms | VS Code + Visual Studio |
+
+Casi siempre **A y B se pueden hacer por separado** y unirse al final (o no unirse). La pregunta "¿hago primero el JWT o el RMI?" se responde así: **son de bloques distintos**, empieza por el bloque que vale más puntos o que te sale más rápido, y **termínalo** antes de pasar al otro.
+
+### Regla 2 · Dentro de cada bloque, primero lo que solo responde
+**Bloque A:**
+1. Servidores de socket **TCP / UDP** (no dependen de nadie).
+2. **RMI**: interfaz → objeto `Serializable` → implementación (que llama a los sockets) → servidor → cliente.
+3. **JGroups** al final (se agrega encima: los nodos solo reciben avisos o replican datos).
+
+**Bloque B:**
+1. **Base de datos** en phpMyAdmin.
+2. **REST sin JWT**: migración → modelo → controlador → rutas → seeder. Probar en Postman.
+3. **JWT** encima del REST que ya funciona: login + middleware + `->middleware(...)` en las rutas. Después los **roles** (403).
+4. **GraphQL** (si lee la misma base, después del REST; si es independiente, puede ir antes).
+5. **SOAP** (si otro servicio lo consume, hazlo **antes** que ese servicio).
+6. **Clientes** (web, Forms, Java) al final.
+
+> Si un servicio **llama** a otro, el llamado va **antes**. Dibuja las flechas: empieza por donde **no sale ninguna flecha**.
+
+### Regla 3 · Plan de tiempo (examen de 3 horas)
+| Minuto | Qué hago |
+|---|---|
+| 0 – 10 | Clonar, preguntar por internet ([Camino A/B](00-preparacion/sin-internet/README.md#qué-camino-uso-decidirlo-al-empezar-el-examen)), XAMPP, crear bases, correr `nuevo-laravel.bat` / `nuevo-node.bat`. Leer todo el enunciado y dibujar |
+| 10 – 70 | **Bloque A** completo (o B, si vale más) |
+| 70 – 150 | **Bloque B** completo |
+| 150 – 170 | Unir bloques (si el enunciado lo pide) y clientes que faltan |
+| 170 – 180 | Encender todo en orden, probar un caso bien y uno con error de cada regla |
+
+Si a la mitad del tiempo vas atrasado: **entrega piezas que funcionan solas** (un TCP que responde, un REST con su CRUD) antes que una cadena entera a medias.
+
+### Regla 4 · Antes de llamar al docente para la defensa
+- [ ] Cada servidor encendido **en su ventana** (y sabes en qué puerto está).
+- [ ] Tienes a mano un caso **bien** y **uno de cada error** (404, 409, 422, 401, 403, servicio apagado).
+- [ ] Sabes explicar cada flecha del dibujo: qué tecnología, qué mensaje, qué responde.
+- [ ] Repasaste [defensa.md](defensa.md).
 
 ## Paso 4 · Probar todo junto y preparar la defensa
 1. Encender todo **en orden** (el README de cada ejercicio lo dice).

@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]**
 
+**Programa:** VS Code (azul), sobre el mismo Laravel de la plantilla 06 ([paso a paso](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)).
+
 **Qué es:** el usuario hace login y recibe un **token**; con ese token puede usar las rutas protegidas.
 
 Primero ten funcionando la [plantilla REST](../06-rest-laravel/README.md) (el `DatabaseSeeder` ya crea el usuario `admin@test.com` / `123456`).

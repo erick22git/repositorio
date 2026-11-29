@@ -1,8 +1,14 @@
 # Ejercicio 7 · JGroups (comunicación en grupo)
 
-si
-
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[PRÁCTICA 3]**
+
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| Cada versión (`vX-.../*.java`) | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\JGroups`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) + **Libraries → Add JAR/Folder** con el jar de `00-preparacion/sin-internet/libs` | dos o tres nodos: *Properties → Run → Arguments* y `F6`, o la consola ([cómo](../../GUIA-PROGRAMAS.md#24-programas-que-necesitan-argumentos-jgroups-nodo-ana)) |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
 
 | Versión | Me piden… |
 |---|---|

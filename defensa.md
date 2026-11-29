@@ -73,6 +73,19 @@ Ejemplo: "Mi sistema cobra multas. La recaudadora consulta por GraphQL y paga po
 | ¿UDP/multicast contra TCP/TCPPING? | Descubrimiento automático contra lista de direcciones |
 | ¿Qué es la pila de protocolos? | Capas configurables: descubrimiento, detección de fallos, orden, retransmisión |
 
+## Integración entre servicios (ejercicios 6 y 8 a 13)
+| Pregunta | Respuesta |
+|---|---|
+| ¿Por qué un servicio llama a otro y no a la base del otro? | Cada sistema es **dueño** de sus datos y de sus reglas; el otro solo usa su interfaz (bajo acoplamiento) |
+| ¿Qué pasa si el servicio al que llamo está apagado? | Lo atrapo (`try/catch`) y respondo un error claro (503 o mensaje), sin que se caiga el mío. Mostrarlo |
+| ¿Por qué 409 y no 422? | 422: el dato está mal (no cumple una regla). 409: el dato está bien pero **choca** con lo que ya existe (asiento vendido, acta repetida) |
+| ¿Por qué validar en el servidor si ya validé en el cliente? | El cliente se puede saltar (Postman, curl); la regla de verdad vive en el servidor |
+| ¿Para qué `DB::transaction`? | Para guardar varias filas juntas: o se guarda todo o nada |
+| ¿Cómo sabe Node (o Laravel) el token para llamar al otro? | Hace login al otro servicio y guarda el token; si recibe 401, vuelve a hacer login (ejercicio 10, `laravel.js`) |
+| ¿Dos servicios pueden leer la misma base? | Sí, pero uno es el dueño (crea las tablas con migraciones) y el otro **solo lee** (ejercicios 12 y 13) |
+| ¿Cómo habla PHP con un servidor Java por socket? | `fsockopen` abre la conexión TCP, `fwrite` envía la línea y `fgets` lee la respuesta (ejercicio 13, `Carnet.php`) |
+| ¿Cómo llama Laravel a un SOAP sin `SoapClient`? | Envía el sobre XML con `Http` y la cabecera `SOAPAction`, y lee la respuesta con `simplexml` (ejercicio 13) |
+
 ## Preguntas trampa sobre tu código
 | Pregunta | Qué contestar |
 |---|---|

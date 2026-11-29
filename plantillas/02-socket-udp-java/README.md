@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]** (puerto 6789)
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase → `Shift + F6` ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 **Qué es:** igual que TCP pero **sin conexión**: se mandan paquetes sueltos (datagramas).
 
 | Archivo | Qué hace |

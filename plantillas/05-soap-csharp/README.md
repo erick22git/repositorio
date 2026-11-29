@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]**
 
+**Programa:** Visual Studio (morado) → *Sitio web vacío de ASP.NET (.NET Framework)* → *Agregar nuevo elemento → Servicio web (ASMX)* → `Ctrl + F5` ([paso a paso](../../GUIA-PROGRAMAS.md#31-servicio-soap-asmx--como-el-docente-app_code)).
+
 **Qué es:** un servicio web que publica **operaciones** (métodos) y describe su contrato en un **WSDL**.
 
 | Archivo | Qué es |

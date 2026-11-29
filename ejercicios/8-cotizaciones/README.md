@@ -2,6 +2,16 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[PRÁCTICA 5]** · probado
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `graphql-laravel` | VS Code → `nuevo-laravel.bat graphql-laravel` → abrir `C:\examen\graphql-laravel` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `rest-node` | VS Code → `nuevo-node.bat rest-node` → abrir `C:\examen\rest-node` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `soap-java` | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\SoapJava`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) | `Shift + F6` en `ServidorCotizaciones` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 Aquí las tecnologías están **al revés** de lo habitual: **SOAP en Java**, **GraphQL en Laravel** y **REST en Node**. Sirve para practicar que el docente puede cambiar qué tecnología va en cada lado.
 
 ## Enunciado resumido

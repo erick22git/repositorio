@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · Estilo **[INGE]** (`procesarSolicitud`, puerto 5002) y **[PRÁCTICA]** (hilos)
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase → `Shift + F6` ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 **Qué es:** un servidor que espera en el puerto 5002, recibe **una línea** y responde **una línea**. Atiende varios clientes a la vez.
 
 | Archivo | Qué hace | ¿Lo tocas? |

@@ -2,6 +2,15 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[2º PARCIAL]** · probado (Laravel) · C# sin compilar
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `transporte-laravel` | VS Code → `nuevo-laravel.bat transporte` → abrir `C:\examen\transporte` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `cliente-forms` | Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* + referencia `System.Web.Extensions` ([cómo](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)) (o abrir `proyecto-vs/ClienteForms.sln`) | `F5` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 Es el ejercicio `transporte` que el docente dejó en su repo `SistemasDistribuidos2-26` (controladores vacíos y un `ApiController` con `creartoken`). Aquí está **resuelto completo**, con los mismos nombres de campos que usa él y con el **JWT hecho a mano** (base64url + `hash_hmac`) en vez de una librería, igual que en su resolución.
 
 ## Enunciado resumido

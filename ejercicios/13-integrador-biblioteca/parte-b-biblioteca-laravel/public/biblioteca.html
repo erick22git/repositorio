@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 950px; margin: 20px auto; }
+    section { border: 1px solid #999; padding: 10px; margin-bottom: 15px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    th, td { border: 1px solid #999; padding: 5px; text-align: left; }
+    input { padding: 4px; }
+    #mensaje { font-weight: bold; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Biblioteca universitaria</h2>
+  <div id="mensaje"></div>
+
+  <section>
+    <h3>Catalogo (GraphQL - Node)</h3>
+    Buscar: <input id="texto" placeholder="titulo o autor">
+    <button onclick="buscar()">Buscar</button>
+    <table>
+      <thead><tr><th>Codigo</th><th>Titulo</th><th>Autor</th><th>Disponibles</th></tr></thead>
+      <tbody id="libros"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h3>Mostrador (REST - Laravel con JWT)</h3>
+    Email: <input id="email" value="bibliotecario@usfx.bo">
+    Password: <input id="password" type="password" value="password">
+    <button onclick="login()">Entrar</button> <span id="usuario"></span>
+    <p>
+      RU: <input id="ru" value="111111" size="8">
+      Codigo del libro: <input id="codigo" value="L001" size="6">
+      <button onclick="prestar()">Prestar</button>
+    </p>
+    <p>
+      Id del prestamo: <input id="idPrestamo" size="4">
+      Fecha de devolucion: <input id="fecha" type="date">
+      <button onclick="devolver()">Devolver</button>
+    </p>
+  </section>
+
+  <section>
+    <h3>Prestamos del estudiante (GraphQL)</h3>
+    <button onclick="prestamosDe()">Ver prestamos del RU</button>
+    <table>
+      <thead><tr><th>Id</th><th>Libro</th><th>Prestado</th><th>Limite</th><th>Devuelto</th><th>Multa</th></tr></thead>
+      <tbody id="prestamos"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const API = '/api';
+    const GRAPHQL = 'http://localhost:4000/graphql';
+    let token = '';
+
+    function mostrar(texto, error) {
+      const m = document.getElementById('mensaje');
+      m.textContent = texto;
+      m.style.color = error ? 'red' : 'green';
+    }
+
+    async function rest(metodo, ruta, cuerpo) {
+      const r = await fetch(API + ruta, {
+        method: metodo,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Bearer ' + token },
+        body: cuerpo ? JSON.stringify(cuerpo) : undefined
+      });
+      const datos = await r.json();
+      if (!r.ok) throw new Error('Error ' + r.status + ': ' + (datos.message || datos.mensaje || datos.status));
+      return datos;
+    }
+
+    async function graphql(query, variables) {
+      const r = await fetch(GRAPHQL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables })
+      });
+      const d = await r.json();
+      if (d.errors) throw new Error(d.errors[0].message);
+      return d.data;
+    }
+
+    async function buscar() {
+      try {
+        const d = await graphql('query($t:String){ libros(texto:$t){ codigo titulo autor disponibles } }',
+                                { t: document.getElementById('texto').value });
+        document.getElementById('libros').innerHTML = d.libros.map(l =>
+          `<tr><td>${l.codigo}</td><td>${l.titulo}</td><td>${l.autor}</td><td>${l.disponibles}</td></tr>`).join('');
+      } catch (e) { mostrar('Catalogo: ' + e.message, true); }
+    }
+
+    async function login() {
+      try {
+        const d = await rest('POST', '/login', {
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        });
+        token = d.token;
+        document.getElementById('usuario').textContent = d.usuario.name + ' (' + d.usuario.role + ')';
+        mostrar(d.mensaje, false);
+      } catch (e) { mostrar(e.message, true); }
+    }
+
+    async function prestar() {
+      try {
+        const p = await rest('POST', '/prestamos', {
+          ru: document.getElementById('ru').value,
+          codigo: document.getElementById('codigo').value
+        });
+        document.getElementById('idPrestamo').value = p.id;
+        mostrar(`Prestamo ${p.id}: "${p.libro.titulo}" a ${p.estudiante}, devolver hasta ${p.fecha_limite}`, false);
+        buscar();
+        prestamosDe();
+      } catch (e) { mostrar(e.message, true); }
+    }
+
+    async function devolver() {
+      try {
+        const fecha = document.getElementById('fecha').value;
+        const p = await rest('PUT', '/prestamos/' + document.getElementById('idPrestamo').value + '/devolver',
+                             fecha ? { fecha } : {});
+        mostrar(p.multa > 0
+          ? `Devuelto con ${p.dias_retraso} dias de retraso: multa Bs ${p.multa} (registrarla en el mostrador Java)`
+          : 'Devuelto a tiempo, sin multa', p.multa > 0);
+        buscar();
+        prestamosDe();
+      } catch (e) { mostrar(e.message, true); }
+    }
+
+    async function prestamosDe() {
+      try {
+        const d = await graphql(`query($ru:String!){ prestamosDe(ru:$ru){
+                                   id fecha_prestamo fecha_limite fecha_devolucion multa libro { titulo } } }`,
+                                { ru: document.getElementById('ru').value });
+        document.getElementById('prestamos').innerHTML = d.prestamosDe.map(p =>
+          `<tr><td>${p.id}</td><td>${p.libro.titulo}</td><td>${p.fecha_prestamo}</td><td>${p.fecha_limite}</td>
+           <td>${p.fecha_devolucion || '-'}</td><td>${p.multa}</td></tr>`).join('');
+      } catch (e) { mostrar('Prestamos: ' + e.message, true); }
+    }
+
+    buscar();
+  </script>
+</body>
+</html>

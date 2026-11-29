@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[PRÁCTICA 3]**
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase + **Libraries → Add JAR/Folder** (jar en `00-preparacion/sin-internet/libs`) → `F6` con argumento ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 **Qué es:** varios nodos iguales en un **grupo**. Lo que uno envía les llega a todos. No hay servidor.
 
 | Archivo | Qué hace |

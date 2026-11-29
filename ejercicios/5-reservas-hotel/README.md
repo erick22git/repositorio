@@ -2,6 +2,19 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `hotel-a-rest` | VS Code → `nuevo-laravel.bat hotel-a` → abrir `C:\examen\hotel-a` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `serve --port=8001` |
+| `hotel-b-graphql` | VS Code → `nuevo-node.bat hotel-b` → abrir `C:\examen\hotel-b` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `motor-reservas` | VS Code → `nuevo-laravel.bat motor-reservas` → abrir `C:\examen\motor-reservas` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `serve` (8000) |
+| `tarifa-soap` | Visual Studio (morado) → *Sitio web vacío de ASP.NET (.NET Framework)* → agregar *Servicio web (ASMX)* ([cómo](../../GUIA-PROGRAMAS.md#31-servicio-soap-asmx--como-el-docente-app_code)) | `Ctrl + F5` |
+| `cliente-forms` | Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* + referencia `System.Web.Extensions` ([cómo](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)) + referencia de servicio | `F5` |
+| `cliente-web` | VS Code → el `.html` en `public/` de un Laravel o abrirlo con doble clic ([cómo](../../GUIA-PROGRAMAS.md#44-página-web-html--js)) | navegador |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Me piden… |
 |---|---|
 | [1](#versión-1--reservar) | Reservar, consultar tarifa e historial |

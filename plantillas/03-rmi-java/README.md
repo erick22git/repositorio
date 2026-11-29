@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]**
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase → `Shift + F6` ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 **Qué es:** llamar un método de un objeto que vive en **otro programa**, como si fuera local.
 
 | Archivo | Qué es | Lo necesita |

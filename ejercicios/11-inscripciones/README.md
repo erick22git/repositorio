@@ -2,6 +2,16 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[VARIANTE TIPO EXAMEN]** · probado (Node, Laravel y la página web)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `kardex-rest-node` | VS Code → `nuevo-node.bat kardex` → abrir `C:\examen\kardex` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `inscripciones-graphql-laravel` | VS Code → `nuevo-laravel.bat inscripciones` → abrir `C:\examen\inscripciones` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `public/inscripciones.html` | Ya va dentro del Laravel (`public/`) | `http://localhost:8000/inscripciones.html` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 Practica la combinación **al revés** del ejercicio 10: aquí el **GraphQL está en Laravel** y es **Laravel quien llama** a un REST hecho en **Node** (con `Http::get`). El cliente es una **página web** (HTML + JavaScript `fetch`).
 
 ## Enunciado (inventado, estilo examen)

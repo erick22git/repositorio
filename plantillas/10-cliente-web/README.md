@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md)
 
+**Programa:** VS Code (azul) para escribir el `.html`; se abre en el navegador ([paso a paso](../../GUIA-PROGRAMAS.md#44-página-web-html--js)).
+
 **Qué es:** una página que hace login, consulta y registra contra tu API REST.
 
 ## Pasos

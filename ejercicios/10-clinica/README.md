@@ -2,6 +2,16 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[VARIANTE TIPO EXAMEN]** · probado (Laravel y Node) · C# sin compilar
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `pacientes-laravel` | VS Code → `nuevo-laravel.bat pacientes` → abrir `C:\examen\pacientes` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `citas-graphql-node` | VS Code → `nuevo-node.bat citas` → abrir `C:\examen\citas` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `cliente-forms` | Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* + referencia `System.Web.Extensions` ([cómo](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)) (o abrir `proyecto-vs/ClienteForms.sln`) | `F5` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 Junta **todo lo que dijo el docente** en un solo ejercicio: REST en Laravel con JWT, GraphQL en Node, **un servicio llamando a otro** (Node → Laravel con token) y **C# consumiendo los dos** (REST y GraphQL).
 
 ## Enunciado (inventado, estilo examen)

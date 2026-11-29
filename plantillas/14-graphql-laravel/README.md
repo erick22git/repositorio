@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[EXTRA]** (la Práctica 5 pidió "GraphQL con Laravel")
 
+**Programa:** VS Code (azul) → `nuevo-laravel.bat nombre` ([paso a paso](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)).
+
 **Qué es:** un endpoint `POST /api/graphql` en Laravel. El esquema se escribe **igual que en Node** (tipos, queries, mutations con `resolve`), con la librería `webonyx/graphql-php`, que **ya viene en `base-laravel.zip`** y no necesita internet.
 
 > ¿Por qué no Lighthouse? Lighthouse necesita `composer require` (internet) y una de sus dependencias está en GitLab. Si en tu PC sí lo tienes instalado, también vale; esta versión es el plan seguro.

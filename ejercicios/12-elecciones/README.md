@@ -2,6 +2,16 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md) · **[INGE + VARIANTE]** · probado (Laravel, Node y la página web)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `eleccion-api` | VS Code → `nuevo-laravel.bat eleccion-api` → abrir `C:\examen\eleccion-api` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `resultados-graphql-node` | VS Code → `nuevo-node.bat resultados` → abrir `C:\examen\resultados` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `public/eleccion.html` | Ya va dentro del Laravel (`public/`) | `http://localhost:8000/eleccion.html` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 Parte **exactamente** del proyecto `elecicion-api` del repositorio del docente (candidatos con `nombres, apellidos, cargo, ambito`, `LoginController` con `firebase/php-jwt`, `JwtMiddleware` que guarda el usuario en `$request->attributes`, y **403 "Acceso denegado"** si el `role` no es `admin`) y lo lleva a un enunciado completo de examen.
 
 ## Enunciado (estilo examen)

@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[EXTRA]** (la Práctica 5 pidió "REST con Node.js")
 
+**Programa:** VS Code (azul) → `nuevo-node.bat nombre` ([paso a paso](../../GUIA-PROGRAMAS.md#43-node)).
+
 **Qué es:** el mismo CRUD de la [plantilla 06](../06-rest-laravel/README.md) pero en Node: `express` para las rutas y `sequelize` para MySQL (igual que el GraphQL del docente).
 
 | Archivo | Qué hace |

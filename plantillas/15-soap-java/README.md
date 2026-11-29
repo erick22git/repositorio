@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[EXTRA]** (la Práctica 5 pidió "SOAP con Java")
 
+**Programa:** NetBeans → *Java with Ant → Java Application* (sin Main Class), pegar cada clase → `Shift + F6` ([paso a paso](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)).
+
 **Qué es:** un servicio SOAP 1.1 hecho solo con el JDK (`HttpServer` + lector XML). Publica su **WSDL** en `?wsdl`, así que lo consumen igual que al ASMX: referencia de servicio en C#, SoapUI, [SoapDesdeJava](../../logica/README.md#soapdesdejavajava) o PHP `SoapClient`.
 
 Tiene **las mismas operaciones y nombres** que la [plantilla 05 (C#)](../05-soap-csharp/README.md): `Verificar`, `Buscar`, `Listar`, `Registrar`. Un cliente hecho para una sirve para la otra cambiando solo la URL.

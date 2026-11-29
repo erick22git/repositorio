@@ -2,6 +2,17 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `segip-graphql` | VS Code → `nuevo-node.bat segip` → abrir `C:\examen\segip` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `empresa-rest-laravel` (dos copias) | VS Code → `nuevo-laravel.bat cessa` → abrir `C:\examen\cessa` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) y otra `nuevo-laravel.bat elapas` | `serve --port=8001` y `serve --port=8002`, cada una con su base |
+| `servidor-pagos-soap` | Visual Studio (morado) → *Sitio web vacío de ASP.NET (.NET Framework)* → agregar *Servicio web (ASMX)* ([cómo](../../GUIA-PROGRAMAS.md#31-servicio-soap-asmx--como-el-docente-app_code)) | `Ctrl + F5` |
+| `cliente-forms` | Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* + referencia `System.Web.Extensions` ([cómo](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)) + referencia de servicio | `F5` |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Me piden… |
 |---|---|
 | [0](#versión-0--con-el-contrato-exacto-del-enunciado) | **Contrato exacto del enunciado** (`verDeuda`, `PagarDeuda`) |

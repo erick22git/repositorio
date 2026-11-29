@@ -2,6 +2,16 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `banco-bnb-laravel` | VS Code → `nuevo-laravel.bat banco-bnb` → abrir `C:\examen\banco-bnb` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `php artisan migrate:fresh --seed` y `php artisan serve --port=8001` |
+| `atc-login-java`, `banco-union-java`, `banco-central-tcp`, `plataforma-rmi` | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\PagoEnLinea`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) (pueden ir juntos en **un** proyecto) | `Shift + F6` en cada servidor, en el orden de arranque |
+| `comercio` | Mismo proyecto de NetBeans | `Shift + F6` en `SitioComercio` al final |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Me piden… |
 |---|---|
 | [1](#versión-1--realizar-el-pago) | Pagar de una cuenta a otra |

@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]**
 
+**Programa:** VS Code (azul) → `nuevo-laravel.bat nombre` → *Open Folder* `C:\examen\nombre` → terminal **cmd** ([paso a paso](../../GUIA-PROGRAMAS.md#4-vs-code-el-azul-laravel-node-y-páginas-web)).
+
 **Qué es:** un CRUD completo (listar, ver, crear, cambiar, borrar) sobre un recurso, con validación y códigos HTTP correctos.
 
 | Archivo (dentro de `archivos/`) | Qué es |

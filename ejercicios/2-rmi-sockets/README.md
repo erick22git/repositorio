@@ -2,6 +2,14 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| Todos los `.java` de la versión (un solo proyecto) | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\RMISockets`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) | `Shift + F6` en el orden de arranque de cada versión: primero los servidores de socket, después los RMI, al final el cliente |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Enunciado |
 |---|---|
 | [1](#versión-1--sistema-de-consultas-judiciales) | Juez → Justicia (RMI) → bancos (TCP y UDP) |

@@ -2,6 +2,14 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| Cada versión (`vX-.../*.java`) | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\Sockets`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) | `Shift + F6` en el **servidor**, después en el cliente (o el cliente de la [plantilla 01](../../plantillas/01-socket-tcp-java/README.md)) |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Me piden… |
 |---|---|
 | [1](#versión-1--validar-un-documento) | Validar un pasaporte/CI |

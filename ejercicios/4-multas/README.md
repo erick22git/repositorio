@@ -2,6 +2,19 @@
 
 [← Ejercicios](../README.md) · [Índice](../../README.md)
 
+## ¿En qué programa hago cada parte?
+
+| Pieza | Programa y dónde crearla | Cómo se corre |
+|---|---|---|
+| `central-rest` | VS Code → `nuevo-laravel.bat central-rest` → abrir `C:\examen\central-rest` ([cómo](../../GUIA-PROGRAMAS.md#42-laravel-dónde-va-cada-archivo)) | `migrate:fresh --seed` y `serve` |
+| `central-graphql` | VS Code → `nuevo-node.bat central-graphql` → abrir `C:\examen\central-graphql` ([cómo](../../GUIA-PROGRAMAS.md#43-node)) | `node server.js` |
+| `central-tcp`, `recaudadora-java` | NetBeans → *Java with Ant → Java Application* en `C:\examen\java\Multas`, sin Main Class; pegar los `.java` ([cómo](../../GUIA-PROGRAMAS.md#2-netbeans-java-sockets-rmi-jgroups-restsoap-java)) | `Shift + F6` en `ServidorPagoMultas`, después `Recaudadora` |
+| `segip-soap` | Visual Studio (morado) → *Sitio web vacío de ASP.NET (.NET Framework)* → agregar *Servicio web (ASMX)* ([cómo](../../GUIA-PROGRAMAS.md#31-servicio-soap-asmx--como-el-docente-app_code)) | `Ctrl + F5`, anotar el puerto |
+| `policia-forms` | Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* + referencia `System.Web.Extensions` ([cómo](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)) + referencia de servicio al SOAP | `F5` |
+| `cliente-web` | VS Code → el `.html` en `public/` de un Laravel o abrirlo con doble clic ([cómo](../../GUIA-PROGRAMAS.md#44-página-web-html--js)) | navegador |
+
+> Antes de todo: XAMPP → Start en MySQL (y Apache para phpMyAdmin) y crear las bases. Detalle de cada programa en [GUIA-PROGRAMAS.md](../../GUIA-PROGRAMAS.md).
+
 | Versión | Me piden… |
 |---|---|
 | [1](#versión-1--sistema-completo) | Registrar, consultar y pagar |

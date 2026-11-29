@@ -2,7 +2,7 @@
 
 [← Volver al índice](../README.md)
 
-Cada ejercicio trae: enunciado resumido, dibujo, orden de arranque, código, datos de prueba y, por **cada versión**, qué hace y cómo defenderlo.
+Cada ejercicio trae: **en qué programa va cada parte**, enunciado resumido, dibujo, orden de arranque, código, datos de prueba y, por **cada versión**, qué hace y cómo defenderlo.
 
 | # | Ejercicio | Dificultad | Origen del enunciado |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Cada ejercicio trae: enunciado resumido, dibujo, orden de arranque, código, dat
 | 10 | [Clínica: citas](10-clinica/README.md) | ★★★ | Variante inventada con lo que pidió el docente (REST, GraphQL Node, C# a los dos) |
 | 11 | [Inscripción de materias](11-inscripciones/README.md) | ★★★ | Variante inventada: GraphQL en Laravel que llama a REST en Node, cliente web |
 | 12 | [Cómputo electoral](12-elecciones/README.md) | ★★★ | `elecicion-api` del repositorio del docente llevado a examen: roles, actas, resultados |
+| 13 | [Biblioteca: integrador de todos los temas](13-integrador-biblioteca/README.md) | ★★★★ | Tipo examen final: TCP, UDP, RMI, JGroups, REST+JWT+roles, SOAP, GraphQL, cliente Java y web |
 
 ## Si tu examen no es ninguno de estos
 Receta completa: [COMO-RESOLVER.md](../COMO-RESOLVER.md). En corto:

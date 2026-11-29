@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md)
 
+**Programa:** Visual Studio (morado) → *Aplicación de Windows Forms (.NET Framework)* ([paso a paso](../../GUIA-PROGRAMAS.md#32-cliente-windows-forms)).
+
 **Qué es:** una ventana con botones para REST, SOAP y GraphQL. **Los controles se crean por código**: no hay que arrastrar nada.
 
 ## Pasos

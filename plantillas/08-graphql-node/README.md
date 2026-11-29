@@ -2,6 +2,8 @@
 
 [← Plantillas](../README.md) · [Índice](../../README.md) · **[INGE]**
 
+**Programa:** VS Code (azul) → `nuevo-node.bat nombre` → *Open Folder* → terminal **cmd** → `node server.js` ([paso a paso](../../GUIA-PROGRAMAS.md#43-node)).
+
 **Qué es:** **una sola URL** (`/graphql`) donde el cliente pide exactamente los campos que quiere. *Query* = leer, *Mutation* = cambiar.
 
 | Archivo | Qué hace |

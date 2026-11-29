@@ -2,8 +2,18 @@
 
 Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que nunca vio la materia.
 
+## El día del examen, en 4 pasos
+| # | Qué hago | Dónde |
+|---|---|---|
+| 1 | Clonar en `C:\guia` (con internet), después se puede apagar el internet | `git clone https://github.com/erick22git/repositorio C:\guia` |
+| 2 | Crear los proyectos base **sin internet** (Laravel y Node ya traen todo) | [00-preparacion/sin-internet](00-preparacion/sin-internet/README.md) |
+| 3 | Leer el enunciado, dibujar y decidir **por dónde empiezo** | [COMO-RESOLVER.md](COMO-RESOLVER.md) (examen de todos los temas: [aquí](COMO-RESOLVER.md#examen-de-todos-los-temas-por-dónde-empiezo)) |
+| 4 | Abrir el ejercicio parecido (tabla de abajo) y ver **en qué programa** va cada parte | [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) · cada ejercicio tiene su tabla "¿En qué programa hago cada parte?" |
+
+Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 · biblioteca](ejercicios/13-integrador-biblioteca/README.md).
+
 ## ¿Primera vez? Sigue este camino
-1. [Preparar la computadora](00-preparacion/README.md) (con internet).
+1. [Preparar la computadora](00-preparacion/README.md) y ver [qué programa se usa para cada cosa](GUIA-PROGRAMAS.md).
 2. Leer [qué es cada cosa](01-conceptos/README.md) (10 minutos).
 3. Ejecutar la [plantilla 01](plantillas/01-socket-tcp-java/README.md): tu primer cliente y servidor.
 4. Hacer los [ejercicios](ejercicios/README.md) del 1 en adelante, **escribiendo tú** y explicando en voz alta.
@@ -26,8 +36,9 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 
 | Si el enunciado dice | Plantilla | Ejercicio parecido |
 |---|---|---|
-| "socket", "TCP", "puerto", "protocolo" | [01 Socket TCP](plantillas/01-socket-tcp-java/README.md) | [1](ejercicios/1-sockets/README.md) |
-| "UDP", "datagrama" | [02 Socket UDP](plantillas/02-socket-udp-java/README.md) | [1 v6](ejercicios/1-sockets/README.md#versión-6--udp-antifraude) |
+| **Todos los temas en un solo enunciado** | — | [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| "socket", "TCP", "puerto", "protocolo" | [01 Socket TCP](plantillas/01-socket-tcp-java/README.md) | [1](ejercicios/1-sockets/README.md), [13](ejercicios/13-integrador-biblioteca/README.md) |
+| "UDP", "datagrama" | [02 Socket UDP](plantillas/02-socket-udp-java/README.md) | [1 v6](ejercicios/1-sockets/README.md#versión-6--udp-antifraude), [13](ejercicios/13-integrador-biblioteca/README.md) |
 | "RMI", "invocación remota", "interfaz remota" | [03 RMI](plantillas/03-rmi-java/README.md) | [2](ejercicios/2-rmi-sockets/README.md) |
 | "grupo", "sin servidor central", "réplica", "JGroups", "subasta" | [04 JGroups](plantillas/04-jgroups-java/README.md) | [7](ejercicios/7-jgroups/README.md) |
 | "SOAP", "ASMX", "WSDL", "servicio web en C#" | [05 SOAP C#](plantillas/05-soap-csharp/README.md) | [4](ejercicios/4-multas/README.md), [6](ejercicios/6-central-pagos/README.md) |
@@ -61,6 +72,7 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 | 10 | [Clínica: citas](ejercicios/10-clinica/README.md) | pacientes REST · citas GraphQL que llama al REST · C# a los dos | REST+JWT, GraphQL, Forms |
 | 11 | [Inscripción de materias](ejercicios/11-inscripciones/README.md) | GraphQL Laravel que llama a REST Node · cupo, deudas, máximo de materias | GraphQL Laravel, REST Node, web |
 | 12 | [Cómputo electoral](ejercicios/12-elecciones/README.md) | `elecicion-api` del docente con roles · actas · resultados y segunda vuelta | REST+JWT+roles, GraphQL Node (misma BD), web |
+| 13 | [Biblioteca: integrador de todos los temas](ejercicios/13-integrador-biblioteca/README.md) | carnets · bitácora · multas · avisos · libros con ISBN · préstamos · catálogo | TCP, UDP, RMI, JGroups, REST+JWT+roles, SOAP, GraphQL, Java, web |
 
 ## Otras secciones
 
@@ -71,7 +83,8 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 | [logica](logica/README.md) | Pedazos de lógica para agregar encima de las plantillas |
 | [defensa.md](defensa.md) | Preguntas probables y cómo contestarlas |
 | [errores.md](errores.md) | "Me sale este error" → solución |
-| [COMO-RESOLVER.md](COMO-RESOLVER.md) | Receta paso a paso para cualquier enunciado |
+| [COMO-RESOLVER.md](COMO-RESOLVER.md) | Receta paso a paso para cualquier enunciado y orden para un examen de todos los temas |
+| [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) | NetBeans, Visual Studio (morado), VS Code (azul), XAMPP, Postman y SoapUI clic por clic |
 | [INFORME-REVISION.md](INFORME-REVISION.md) | Qué se revisó, corrigió y agregó |
 | [COMO-COLABORAR.md](COMO-COLABORAR.md) | Reglas para aumentar o corregir, y cómo debe leer una IA este repositorio |
 | [repodistri.md](repodistri.md) | Resumen ("skill") del repositorio del curso: cómo escribe y cómo pregunta el docente |
@@ -105,5 +118,5 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 - **Siguiendo la guía desde cero**, copiando solo de los `.md`: ejercicios 1 al 7 (con las versiones de 2, 3, 5 y 6; todas las de 1 y 7) y plantillas 01 a 04, 06 a 09. Los comandos que descargan de internet (`composer`, `laravel new`) no se probaron en esa pasada: se partió de un proyecto base ya preparado.
 - **SOAP C#**: probado con Mono y un servidor de prueba, **no** con Visual Studio / IIS Express.
 - **Windows Forms C#**: solo se comprobó que **compila**; no se abrió la ventana.
-- **Agregado en la revisión** (ver [INFORME-REVISION.md](INFORME-REVISION.md)): plantillas 13, 14, 15 y ejercicios 8 a 12, v0 del 6 y v4 del 7 **se ejecutaron** (las páginas web de 11 y 12 con un navegador real) (Laravel con SQLite, Node 22, Java 21; el SOAP Java se probó con un cliente SOAP real). Las bases de `sin-internet` se armaron y probaron. Los proyectos de Visual Studio (plantilla 16 y `proyecto-vs` de 9 y 10) **no se compilaron** (no hay compilador de C# en Linux).
+- **Agregado en la revisión** (ver [INFORME-REVISION.md](INFORME-REVISION.md)): plantillas 13, 14, 15 y ejercicios 8 a 13, v0 del 6 y v4 del 7 **se ejecutaron** (las páginas web de 11 y 12 con un navegador real; en el 13 se corrieron juntos TCP, UDP, RMI, JGroups con 3 nodos, Laravel, SOAP en Java y GraphQL) (Laravel con SQLite, Node 22, Java 21; el SOAP Java se probó con un cliente SOAP real). Las bases de `sin-internet` se armaron y probaron. Los proyectos de Visual Studio (plantilla 16 y `proyecto-vs` de 9 y 10) **no se compilaron** (no hay compilador de C# en Linux).
 - **No probado**: los menús de Visual Studio, NetBeans y XAMPP en Windows, los `.bat`, dos computadoras en red y Laravel 13. Ensáyalo en la PC donde vas a rendir **antes** del examen.

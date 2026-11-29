@@ -59,3 +59,15 @@ Cada carpeta nueva tiene su README con: enunciado, dibujo, orden de arranque, co
 - La base de Laravel pide **PHP 8.2+**: confirmar la versión de XAMPP del laboratorio.
 - Los zips pesan ~45 MB en total: el clon ya no es instantáneo, pero sigue siendo rápido y **funciona sin internet**.
 - `AGENTS.md` pide que ninguna IA edite: estos cambios los revisa y sube una persona (commit manual).
+
+## 5. Segunda revisión (antes del último commit)
+
+| Qué | Detalle |
+|---|---|
+| `GUIA-PROGRAMAS.md` (nuevo) | Qué programa usar para cada pieza (NetBeans, Visual Studio morado, VS Code azul, XAMPP, Postman, SoapUI), dónde guardar las carpetas y clic por clic: crear proyecto, agregar clases, correr varios a la vez, argumentos, jar, ASMX con puerto fijo, Forms, referencia de servicio, terminal cmd, dónde va cada archivo de Laravel y Node |
+| Tabla "¿En qué programa hago cada parte?" | Agregada al inicio de los ejercicios 1 a 13; línea **Programa:** al inicio de las plantillas 01 a 16 |
+| `COMO-RESOLVER.md` | Sección "Examen de TODOS los temas: ¿por dónde empiezo?": bloques A (Java) y B (web), orden dentro de cada bloque, plan de tiempo de 3 horas y lista antes de la defensa |
+| `ejercicios/13-integrador-biblioteca` (nuevo) | Un enunciado con todos los temas: TCP, UDP, RMI que usa TCP + UDP + JGroups, pantallas JGroups con estado, cliente Java que usa RMI **y** REST con JWT, Laravel con roles que consume TCP (`fsockopen`) y SOAP (sobre XML con `Http`), SOAP en C# y el mismo en Java, GraphQL que lee la misma base y cliente web. **Probado todo junto** menos el C# |
+| `defensa.md` | Preguntas de integración entre servicios (409 contra 422, servicio caído, misma base, PHP con sockets, SOAP sin `SoapClient`) |
+| Revisión de código | Se compilaron **todas** las carpetas Java del repositorio (31, todas bien), `node --check` a todos los `.js` y `php -l` a todos los `.php` (solo fallan los fragmentos de `logica/` y `variantes/`, que son pedazos para pegar dentro de una clase, a propósito) |
+| Correcciones | Título de `COMO-COLABORAR.md` (tenía una URL pegada) y una línea "si" suelta en el ejercicio 7 |
