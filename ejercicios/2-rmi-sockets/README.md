@@ -23,6 +23,13 @@ La idea que se repite: **el servidor RMI es a la vez cliente de otros** (interme
 ## Versión 1 · Sistema de consultas judiciales
 **[PRÁCTICA 2]**, con la forma de código del curso
 
+**Enunciado:** Un **juez** consulta por RMI al servidor **Justicia** las cuentas bancarias de una persona (por CI) y puede ordenar congelar un monto. Justicia no tiene los datos: pregunta al **Banco Mercantil** por socket **TCP** y al **Banco BCP** por socket **UDP** (`buscar:ci` → `cuenta-saldo:cuenta-saldo`), junta las respuestas en un objeto `RespuestaCuenta` y se lo devuelve al juez. Si un banco no responde, Justicia debe avisarlo sin caerse.
+
+**Paso a paso:**
+1. En NetBeans, proyecto `RMISockets` (*Java with Ant*, sin Main Class): *New → Java Class* para **cada** archivo de abajo con el mismo nombre (paquete vacío) y pegar el código; todo va en el **mismo** proyecto (12 archivos: los de "Compartidos", "Justicia", "Bancos" y "Cliente").
+2. Ejecuta con `Shift + F6`, en este orden (cada uno queda en su pestaña de *Output*): `ServidorMercantil` → `ServidorBCP` → `ServidorJusticia` → `Juez`.
+3. Compara con "Resultado esperado".
+
 ```
  Juez ──RMI──> Justicia :1099 ──TCP "buscar:ci"──> Banco Mercantil :5002
                               └─UDP "buscar:ci"──> Banco BCP :6789
@@ -393,6 +400,14 @@ El juez pide las cuentas de una persona. Justicia pregunta a cada banco con **su
 
 ## Versión 2 · Turismo: Operadora, Migración, Banco y Antifraude
 **[INGE]** (basado en la resolución de examen del repositorio)
+
+**Enunciado (final del semestre pasado):** Una operadora de turismo vende tours. El **Turista** (cliente RMI) invoca `comprarTour(pasaporte, codigoTour, personas)`. La **Operadora** (servidor RMI, 1099) primero consulta a **Migración** (socket TCP, `pasaporte:numero` → `valido:PAIS` / `invalido`); si es válido calcula el total y cobra en el **Banco** (servidor RMI, 1100) con `debitar(pasaporte, monto)`. El Banco, antes de aprobar, consulta a **Antifraude** (socket UDP) el riesgo del monto. Se devuelve un `Voucher` con el resultado y el motivo si se rechaza. El PDF original pedía además las clases `Pago` y `Voucher` con atributos fijos y un 50 % de descuento a bolivianos (ver "Si te piden" abajo).
+
+**Paso a paso:**
+1. En NetBeans, proyecto `RMISockets` (*Java with Ant*, sin Main Class): *New → Java Class* para **cada** archivo de abajo con el mismo nombre (paquete vacío) y pegar el código; todo va en el **mismo** proyecto (13 archivos: "Interfaces y objetos", "Operadora", "Banco", "Sockets" y "Cliente").
+2. `Shift + F6` en este orden: `ServidorMigracion` → `ServidorAntifraude` → `ServidorBanco` → `ServidorOperadora` → `Turista`.
+3. En la pestaña de `Turista` escribe pasaporte, tour y personas; compara con "Datos de prueba".
+4. Versión más completa (con los motivos exactos, códigos C-0001 y todo mezclado con servicios web): [ejercicio 14](../14-aerolinea-integrado/README.md).
 
 ```
  Turista ─RMI→ Operadora :1099 ─TCP "pasaporte:123"→ Migración :5002

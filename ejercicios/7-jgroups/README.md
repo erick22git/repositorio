@@ -24,6 +24,12 @@ Antes: [tener el jar](../../00-preparacion/README.md#d5-agregar-el-jar-de-jgroup
 ---
 
 ## Versión 1 · Chat replicado
+
+**Enunciado:** Implemente un chat entre varios nodos con JGroups (sin servidor). Lo que escribe un nodo les llega a todos; `/quien` muestra los miembros y el coordinador; un nodo que se une tarde debe recibir el historial de mensajes (transferencia de estado).
+
+**Paso a paso:**
+1. En NetBeans, proyecto `JGroups` (*Java with Ant*, sin Main Class) con el jar en *Libraries → Add JAR/Folder* (`00-preparacion/sin-internet/libs/jgroups-5.5.6.Final.jar`) y en *Properties → Run → VM Options* `-Djava.net.preferIPv4Stack=true`. *New → Java Class* para cada archivo de abajo y pegar el código (`Nodo.java` de la plantilla 04).
+2. *Properties → Run → Main Class* `Nodo`, *Arguments* `ana` → `F6`. Cambia el argumento a `beto` → `F6` otra vez (dos pestañas). Por consola: [GUIA-PROGRAMAS 2.7](../../GUIA-PROGRAMAS.md#27-consola-cuando-netbeans-molesta-extra).
 Es la plantilla tal cual: [Nodo.java](../../plantillas/04-jgroups-java/README.md#nodojava).
 
 | Comando | Hace |
@@ -53,12 +59,19 @@ if (linea.startsWith("/privado ")) {
 ---
 
 ## Versión 2 · Subasta sin servidor
+
+**Enunciado:** Implemente un remate distribuido sin servidor central: cualquier nodo crea una subasta (`/crear producto base segundos`), los demás pujan (`/pujar producto monto`) y solo se acepta una puja mayor a la actual. Todos deben ver lo mismo; si el coordinador se cae, otro nodo debe seguir cerrando las subastas a tiempo.
+
+**Paso a paso:**
+1. En NetBeans, proyecto `JGroups` (*Java with Ant*, sin Main Class) con el jar en *Libraries → Add JAR/Folder* (`00-preparacion/sin-internet/libs/jgroups-5.5.6.Final.jar`) y en *Properties → Run → VM Options* `-Djava.net.preferIPv4Stack=true`. *New → Java Class* para cada archivo de abajo y pegar el código (`Mensaje.java`, `Subasta.java`, `Remate.java`).
+2. *Main Class* `Remate`, *Arguments* `ana` → `F6`; luego `beto` → `F6`. Prueba la tabla de comandos.
 Grupo `RemateSIS258`. Archivos: `Mensaje.java`, `Subasta.java`, `Remate.java`.
 
 ```bat
-javac -cp C:\libs\jgroups\* -d out *.java
-java -Djava.net.preferIPv4Stack=true -cp "out;C:\libs\jgroups\*" Remate ana
-java -Djava.net.preferIPv4Stack=true -cp "out;C:\libs\jgroups\*" Remate beto
+cd ejercicios\7-jgroups\v2-remate
+javac -cp ..\..\..\00-preparacion\sin-internet\libs\jgroups-5.5.6.Final.jar -d out *.java
+java -Djava.net.preferIPv4Stack=true -cp "out;..\..\..\00-preparacion\sin-internet\libs\jgroups-5.5.6.Final.jar" Remate ana
+java -Djava.net.preferIPv4Stack=true -cp "out;..\..\..\00-preparacion\sin-internet\libs\jgroups-5.5.6.Final.jar" Remate beto
 ```
 
 | Escribe | Pasa |
@@ -321,6 +334,12 @@ public class Remate implements Receiver {
 ---
 
 ## Versión 3 · Invocación en grupo
+
+**Enunciado:** Implemente un contador replicado donde una llamada (`inc n`, `ver`) se ejecute **en todos los nodos** del grupo a la vez y se muestren las respuestas de cada uno (RPC en grupo con `RpcDispatcher`).
+
+**Paso a paso:**
+1. En NetBeans, proyecto `JGroups` (*Java with Ant*, sin Main Class) con el jar en *Libraries → Add JAR/Folder* (`00-preparacion/sin-internet/libs/jgroups-5.5.6.Final.jar`) y en *Properties → Run → VM Options* `-Djava.net.preferIPv4Stack=true`. *New → Java Class* para cada archivo de abajo y pegar el código (`ContadorRPC.java`).
+2. *Main Class* `ContadorRPC`, dos nodos con argumentos distintos; escribe `inc 5` y `ver`.
 ### ContadorRPC.java
 ```java
 import java.io.*;
@@ -390,6 +409,10 @@ Ejecuta dos nodos; escribe `inc 5` y `ver`: responden **todos**.
 
 ## Versión 4 · Control de aforo (primer parcial, ejercicio 2)
 **[PARCIAL]** · resuelto y probado con dos nodos
+
+**Paso a paso:**
+1. En NetBeans, proyecto `JGroups` (*Java with Ant*, sin Main Class) con el jar en *Libraries → Add JAR/Folder* (`00-preparacion/sin-internet/libs/jgroups-5.5.6.Final.jar`) y en *Properties → Run → VM Options* `-Djava.net.preferIPv4Stack=true`. *New → Java Class* para cada archivo de abajo y pegar el código (`TipoMensaje.java`, `MensajeAforo.java`, `NodoPuerta.java`).
+2. *Main Class* `NodoPuerta`, *Arguments* `puerta1 5` → `F6`; luego `puerta2 5` → `F6`. Sigue la tabla "Resultado de la prueba".
 
 > *El Parque Cretácico de Sucre tiene varias puertas y un aforo máximo. Cada puerta ejecuta un nodo idéntico del grupo `AforoSIS258`; no hay servidor central. Solo JGroups (nada de sockets propios ni RMI).*
 > - `java NodoPuerta <nombre> <aforoMaximo>`, con `canal.name(...)`, comandos `/entrar n`, `/salir n`, `/estado`.

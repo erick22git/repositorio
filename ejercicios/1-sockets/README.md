@@ -38,6 +38,14 @@ java -cp out ClienteTCP pasaporte:123
 ## Versión 1 · Validar un documento
 **[INGE]** (idea del examen resuelto en el repositorio: Migración)
 
+**Enunciado:** Implemente un servidor TCP de **Migración** (puerto 5002) que valide documentos. El cliente envía `pasaporte:NUMERO` y el servidor responde `valido:PAIS` si el número está registrado, `invalido:no registrado` si no lo está, o `invalido:formato` si el mensaje no tiene la forma pedida. El servidor debe atender a varios clientes a la vez.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorTCP`).
+2. Copia también `ClienteTCP.java` de la [plantilla 01](../../plantillas/01-socket-tcp-java/README.md#clientetcpjava) y cambia su `"hola"` por `"pasaporte:123"`.
+3. `Shift + F6` en `ServidorTCP` → `Shift + F6` en `ClienteTCP` → debe mostrar `valido:Bolivia`.
+4. Prueba `pasaporte:999` y `123` (tabla de abajo).
+
 | Envío | Respuesta |
 |---|---|
 | `pasaporte:123` | `valido:Bolivia` |
@@ -112,6 +120,13 @@ public class ServidorTCP {
 
 ## Versión 2 · Calculadora con protocolo
 **[INGE]** (carpeta `tcp protocolos`)
+
+**Enunciado:** Implemente un servidor TCP que reciba operaciones con el formato `operacion:a:b` (`sumar`, `restar`, `multiplicar`, `dividir`) y responda `ok:resultado`, o `error:motivo` si la operación no existe, hay división por cero o los números no son válidos.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorTCP`; si ya tienes uno de la versión 1, reemplázalo o usa otro proyecto).
+2. `ClienteTCP` de la plantilla 01 con el mensaje `"sumar:3:4"`.
+3. Servidor primero, cliente después → `ok:7.0`. Prueba los errores de la tabla.
 
 | Envío | Respuesta |
 |---|---|
@@ -188,6 +203,13 @@ public class ServidorTCP {
 
 ## Versión 3 · Banco: consultar, debitar, abonar
 **[EXTRA]** sobre el estilo del curso
+
+**Enunciado:** Implemente el servidor TCP de un banco que guarde saldos en memoria y atienda tres operaciones: `consultar:CI` (lista las cuentas de esa persona como `cuenta-saldo:cuenta-saldo`), `debitar:CUENTA:MONTO` (solo si alcanza el saldo) y `abonar:CUENTA:MONTO`. Dos clientes que debitan al mismo tiempo no deben dejar un saldo incorrecto.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorTCP`).
+2. `ClienteTCP` de la plantilla 01 con `"consultar:11021654"`, luego `"debitar:1515:100"`, etc.
+3. Servidor primero, cliente después; compara con la tabla.
 
 | Envío | Respuesta |
 |---|---|
@@ -285,6 +307,12 @@ public class ServidorTCP {
 ## Versión 4 · Conversación (el servidor pregunta)
 **[INGE]** (protocolo interactivo del repositorio)
 
+**Enunciado:** Implemente un servidor TCP que mantenga una **conversación** con el cliente en la misma conexión: le hace varias preguntas, el cliente responde por teclado, y al final el servidor envía `FIN` y cierra.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorTCP` **y** `ClienteTCP` de **esta** versión, no el de la plantilla).
+2. `Shift + F6` en el servidor, luego en el cliente, y contesta en la ventana *Output* del cliente.
+
 Ejecuta `ServidorTCP` y luego `ClienteTCP` **de esta carpeta** (no el de la plantilla). Contesta por teclado.
 
 ### ServidorTCP.java
@@ -374,6 +402,13 @@ public class ClienteTCP {
 
 ## Versión 5 · Chat multicliente
 **[PRÁCTICA 1]**
+
+**Enunciado:** Implemente un chat con un servidor TCP y varios clientes. Cada cliente se identifica con un nombre; lo que escribe les llega a todos los demás. Comandos: `/quien` (conectados), `/privado nombre texto` (solo a uno) y `/salir`.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorChat` y `ClienteChat`).
+2. `Shift + F6` en `ServidorChat`; luego `Shift + F6` en `ClienteChat` **dos veces** (dos pestañas en *Output*, una por cliente).
+3. En cada pestaña escribe un nombre y chatea.
 
 Ejecuta `ServidorChat` y **dos o más** `ClienteChat`. Cada cliente escribe primero su nombre.
 
@@ -519,6 +554,13 @@ if (java.util.Objects.equals(SALAS.get(c.out()), SALAS.get(menos.out()))) c.out(
 ## Versión 6 · UDP antifraude
 **[INGE]** (examen resuelto del repositorio)
 
+**Enunciado:** Implemente un servidor **UDP** de antifraude (puerto 6789) que reciba un monto y responda `alto` si supera 1000 o `bajo` en caso contrario.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorUDP`).
+2. Copia `ClienteUDP.java` de la [plantilla 02](../../plantillas/02-socket-udp-java/README.md#clienteudpjava) con el mensaje `"1500"`.
+3. Servidor primero, cliente después → `alto`; con `"500"` → `bajo`.
+
 Cliente: el de la [plantilla 02](../../plantillas/02-socket-udp-java/README.md#clienteudpjava), enviando `1500`.
 
 | Envío | Respuesta |
@@ -576,6 +618,12 @@ public class ServidorUDP {
 
 ## Versión 7 · Servidor web con sockets
 **[INGE]** (`ServidorWeb`)
+
+**Enunciado:** Implemente un servidor web con `ServerSocket` (sin librerías) que lea la petición HTTP del navegador y responda una página HTML que salude con el parámetro `nombre` de la URL.
+
+**Paso a paso:**
+1. En NetBeans, en el proyecto `Sockets` (*Java with Ant*, sin Main Class): *New → Java Class* con el **mismo nombre** de cada archivo de abajo, paquete vacío, y pegar el código (`ServidorWeb`).
+2. `Shift + F6` y abre en el navegador `http://localhost:8090/?nombre=Ana`.
 
 Ejecuta y abre en el navegador `http://localhost:8090/?nombre=Ana`.
 

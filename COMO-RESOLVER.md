@@ -50,7 +50,7 @@ Las reglas que el enunciado da "en palabras" (existe, es de ese paciente, no fue
 ### Cómo son los finales del docente (los que conocemos)
 | Final | Estilo | Resuelto en |
 |---|---|---|
-| Venta de tours (semestre pasado) | Diagrama de cajas, **solo Java**: RMI + TCP + RMI + UDP, clases `Pago`/`Voucher`, motivos exactos | [Ejercicio 2, versión 2](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude) |
+| Venta de tours (semestre pasado) | Diagrama de cajas, **solo Java**: RMI + TCP + RMI + UDP, clases `Pago`/`Voucher`, motivos exactos | [Ejercicio 2, versión 2](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude); más completo con JGroups: [ejercicio 16, Ej. 1](ejercicios/16-aerolinea-por-partes/README.md) |
 | Recetas médicas (semestre anterior) | Íconos, **servicios web**: SOAP + REST + GraphQL + TCP en un "Central", Forms y web | [Ejercicio 15](ejercicios/15-recetas-medicas/README.md) |
 | Lo que dijo para este final | "REST, GraphQL en Node, C# conectándose a REST y a GraphQL, todas las posibilidades" | [14](ejercicios/14-aerolinea-integrado/README.md) (mezcla los dos estilos), [10](ejercicios/10-clinica/README.md) |
 
@@ -58,6 +58,7 @@ Las reglas que el enunciado da "en palabras" (existe, es de ese paciente, no fue
 | Lo que dibujaste se parece a… | Abre |
 |---|---|
 | Un "Central" con REST + GraphQL + socket TCP, médico/farmacia/paciente | [15 recetas](ejercicios/15-recetas-medicas/README.md) |
+| Dos ejercicios: uno solo Java (RMI → TCP, UDP, otro RMI, JGroups) y otro web (SOAP ← REST con roles ← GraphQL, Forms, web) | [16 aerolínea por partes](ejercicios/16-aerolinea-por-partes/README.md) |
 | Cliente → **un** REST con login | [9 transporte](ejercicios/9-transporte/README.md) (JWT a mano) · [12 elecciones](ejercicios/12-elecciones/README.md) (firebase + roles) |
 | GraphQL **Node** → REST **Laravel** con token, cliente C# | [10 clínica](ejercicios/10-clinica/README.md) |
 | GraphQL **Laravel** → REST **Node**, cliente web | [11 inscripciones](ejercicios/11-inscripciones/README.md) |

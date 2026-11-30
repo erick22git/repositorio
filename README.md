@@ -12,7 +12,7 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 | 3 | Leer el enunciado, dibujar y decidir **por dónde empiezo** | [COMO-RESOLVER.md](COMO-RESOLVER.md) (examen de todos los temas: [aquí](COMO-RESOLVER.md#examen-de-todos-los-temas-por-dónde-empiezo)) |
 | 4 | Abrir el ejercicio parecido (tabla de abajo) y ver **en qué programa** va cada parte | [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) · cada ejercicio tiene su tabla "¿En qué programa hago cada parte?" |
 
-Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-recetas-medicas/README.md) y [tours (ejercicio 2 v2)](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude). Examen **mezclado** resuelto: [ejercicio 14 · aerolínea](ejercicios/14-aerolinea-integrado/README.md). Otro con todos los temas: [ejercicio 13 · biblioteca](ejercicios/13-integrador-biblioteca/README.md). Enunciados en PDF para practicar: [examenes-de-practica](examenes-de-practica/README.md).
+Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-recetas-medicas/README.md) y [tours (ejercicio 2 v2)](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude). Examen **mezclado** resuelto: [ejercicio 14 · aerolínea](ejercicios/14-aerolinea-integrado/README.md). Examen **por partes** (un ejercicio solo Java y otro solo web) resuelto: [ejercicio 16](ejercicios/16-aerolinea-por-partes/README.md). Otro con todos los temas: [ejercicio 13 · biblioteca](ejercicios/13-integrador-biblioteca/README.md). Enunciados en PDF para practicar: [examenes-de-practica](examenes-de-practica/README.md).
 
 ## ¿Primera vez? Sigue este camino
 1. [Preparar la computadora](00-preparacion/README.md) y ver [qué programa se usa para cada cosa](GUIA-PROGRAMAS.md).
@@ -41,6 +41,9 @@ Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-receta
 | Un **"Central"** con REST + GraphQL + socket TCP (final de recetas) | [17 TCP en Node](plantillas/17-socket-tcp-node/README.md) | [15 recetas](ejercicios/15-recetas-medicas/README.md) |
 | El enunciado **no dice en qué lenguaje** | [COMO-RESOLVER: elegir tecnología](COMO-RESOLVER.md#paso-15--si-el-enunciado-no-dice-la-tecnología) | [15](ejercicios/15-recetas-medicas/README.md) |
 | **Todos los temas en un solo enunciado** | — | [14 aerolínea](ejercicios/14-aerolinea-integrado/README.md), [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| **Dos ejercicios**: uno solo Java (RMI + TCP + UDP + JGroups) y otro solo web (SOAP + REST + GraphQL + Forms) | — | [16 aerolínea por partes](ejercicios/16-aerolinea-por-partes/README.md) |
+| "límite diario", "no superar Bs X por día", descuentos por edad o cantidad | [contador por día](logica/README.md#integración-lo-que-más-mezcla-el-docente) | [16](ejercicios/16-aerolinea-por-partes/README.md) |
+| "máximo N por persona" (409), "excedente por kg", rastreo **sin token** | [plantilla 06](plantillas/06-rest-laravel/README.md) | [16](ejercicios/16-aerolinea-por-partes/README.md) |
 | Java (RMI) que llama a un **REST con token** o a **GraphQL** | [lógica: integración](logica/README.md#integración-lo-que-más-mezcla-el-docente) (`ClienteHttp.java`) | [14](ejercicios/14-aerolinea-integrado/README.md), [13](ejercicios/13-integrador-biblioteca/README.md) |
 | "si el pago se rechaza, anular" / "no dejar registros a medias" | [compensación](logica/README.md#anular-si-un-paso-posterior-falla-compensación) | [14](ejercicios/14-aerolinea-integrado/README.md) |
 | Un servidor RMI que llama a **otro** servidor RMI | [dos servidores RMI](logica/README.md#dos-servidores-rmi-que-se-llaman-entre-sí) | [14](ejercicios/14-aerolinea-integrado/README.md), [2 v2](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude) |
@@ -83,6 +86,7 @@ Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-receta
 | 13 | [Biblioteca: integrador de todos los temas](ejercicios/13-integrador-biblioteca/README.md) | carnets · bitácora · multas · avisos · libros con ISBN · préstamos · catálogo | TCP, UDP, RMI, JGroups, REST+JWT+roles, SOAP, GraphQL, Java, web |
 | 14 | [Aerolínea: examen final integrado](ejercicios/14-aerolinea-integrado/README.md) | Java llama a GraphQL y REST con token · anulación si el banco rechaza · 2 RMI · roles · estados · antifraude por día | RMI, TCP, UDP, JGroups, GraphQL, REST+JWT+roles, SOAP, Forms, web |
 | 15 | [Recetas médicas (final real)](ejercicios/15-recetas-medicas/README.md) | Central con REST + GraphQL + TCP · SEGIP SOAP · médico Forms · farmacia con avisos en tiempo real · paciente web · 3 versiones (Node, Laravel+Node, Laravel) | SOAP, REST+JWT, GraphQL, TCP, Forms, Java, web |
+| 16 | [Aerolínea por partes (examen de práctica 02)](ejercicios/16-aerolinea-por-partes/README.md) | Ej. 1 solo Java: SEGIP TCP, Migración UDP, Banco RMI con límite diario, mostradores JGroups con `/abordar` · Ej. 2 web: Aduana SOAP, equipajes Laravel con roles, vuelos GraphQL, Forms y pantalla | RMI, TCP, UDP, JGroups, SOAP, REST+JWT+roles, GraphQL, Forms, web |
 
 ## Otras secciones
 
@@ -94,9 +98,10 @@ Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-receta
 | [defensa.md](defensa.md) | Preguntas probables y cómo contestarlas |
 | [errores.md](errores.md) | "Me sale este error" → solución |
 | [COMO-RESOLVER.md](COMO-RESOLVER.md) | Receta paso a paso para cualquier enunciado y orden para un examen de todos los temas |
-| [examenes-de-practica](examenes-de-practica/README.md) | Enunciados en PDF con formato del docente, para practicar con tiempo |
+| [examenes-de-practica](examenes-de-practica/README.md) | Enunciados en PDF con formato del docente, cada uno con su guía de por dónde empezar y su solución |
 | [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) | NetBeans, Visual Studio (morado), VS Code (azul), XAMPP, Postman y SoapUI clic por clic |
 | [INFORME-REVISION.md](INFORME-REVISION.md) | Qué se revisó, corrigió y agregó |
+| [zz-aportes](zz-aportes/README.md) | Archivos que pasaron compañeros (aparte, sin revisar) y cómo subirlos sin que pese el repo |
 | [COMO-COLABORAR.md](COMO-COLABORAR.md) | Reglas para aumentar o corregir, y cómo debe leer una IA este repositorio |
 | [repodistri.md](repodistri.md) | Resumen ("skill") del repositorio del curso: cómo escribe y cómo pregunta el docente |
 

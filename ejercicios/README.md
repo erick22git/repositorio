@@ -21,6 +21,7 @@ Cada ejercicio trae: **en qué programa va cada parte**, enunciado resumido, dib
 | 13 | [Biblioteca: integrador de todos los temas](13-integrador-biblioteca/README.md) | ★★★★ | Tipo examen final: TCP, UDP, RMI, JGroups, REST+JWT+roles, SOAP, GraphQL, cliente Java y web |
 | 14 | [Aerolínea: examen final integrado](14-aerolinea-integrado/README.md) | ★★★★★ | Un solo sistema mezclado como el final: Java que llama a GraphQL y REST con token, anulación, 2 RMI, roles, estados |
 | 15 | [Recetas médicas](15-recetas-medicas/README.md) | ★★★★ | **Final real** de un semestre anterior: Central con REST + GraphQL + socket TCP, SEGIP SOAP, Forms, Java y web; 3 formas de hacerlo |
+| 16 | [Aerolínea por partes](16-aerolinea-por-partes/README.md) | ★★★★ | Solución del examen de práctica 02, con el formato del final de *tours*: Ej. 1 solo Java (RMI, TCP, UDP, JGroups) y Ej. 2 solo web (SOAP, REST con roles, GraphQL, Forms, web) |
 
 ## Si tu examen no es ninguno de estos
 Receta completa: [COMO-RESOLVER.md](../COMO-RESOLVER.md). En corto:

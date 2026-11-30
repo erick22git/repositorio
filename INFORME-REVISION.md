@@ -90,3 +90,13 @@ Cada carpeta nueva tiene su README con: enunciado, dibujo, orden de arranque, co
 | `COMO-RESOLVER.md` | "Si el enunciado no dice la tecnología": qué elegir para cada cosa y cómo son los finales del docente |
 | `examenes-de-practica/03-recetas-medicas.pdf` | El enunciado original |
 | `ClienteHttp.java` | Ahora acepta login con otro campo (`matricula`) además de `email` |
+
+## 8. Quinta revisión (enunciados, examen 02 resuelto y aportes)
+
+| Qué | Detalle |
+|---|---|
+| `ejercicios/1-sockets`, `2-rmi-sockets`, `7-jgroups` | Cada versión tiene ahora **enunciado** (como lo escribiría el docente) y **paso a paso en NetBeans** (qué clases crear, en qué orden ejecutar, qué probar). En el 7 v2 la ruta del jar apunta al jar del repo |
+| `ejercicios/16-aerolinea-por-partes` (nuevo) | Solución de `examenes-de-practica/02`: Ej. 1 solo Java (SEGIP TCP, Migración UDP, Banco RMI con límite diario de Bs 4000, Aerolínea RMI con descuentos y concurrencia, mostradores JGroups con `/abordar` replicado y transferencia de estado) y Ej. 2 web (Aduana SOAP en C# y en Java, equipajes en Laravel con JWT, roles, 409/422/403/503 y excedente por kg, vuelos GraphQL en Node que llama al REST con token, Forms y pantalla pública). **Probado** todo menos el C# (10 casos del agente, 2 mostradores, servicios apagados, compra simultánea, 20 peticiones REST, GraphQL y la pantalla en navegador) |
+| `examenes-de-practica/README.md` | Cada examen con su guía de por dónde empezar, qué programa usar y enlaces a cada parte de la solución |
+| `zz-aportes` (nuevo) | Carpeta aparte para archivos de compañeros (sin revisar), con su `.gitignore` y cómo subir un `.zip` grande |
+

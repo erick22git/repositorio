@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vuelos del dia</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; background: #111; color: #eee; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #555; padding: 8px; text-align: left; }
+    .cancelado { color: #ff5c5c; font-weight: bold; }
+    .despegado { color: #888; }
+    .abordando { color: #7CFC00; }
+    .aviso { color: #ffb84d; font-weight: bold; min-height: 20px; }
+    input, button { padding: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Salidas de hoy - Aeropuerto</h2>
+  <div id="aviso" class="aviso"></div>
+  <table>
+    <thead><tr><th>Hora</th><th>Vuelo</th><th>Origen</th><th>Destino</th><th>Estado</th></tr></thead>
+    <tbody id="vuelos"></tbody>
+  </table>
+  <p>Actualizado: <span id="hora">-</span></p>
+
+  <h3>Rastrear mi equipaje</h3>
+  <input id="codigo" placeholder="EQ-0001">
+  <button onclick="rastrear()">Buscar</button>
+  <p id="rastreo"></p>
+
+  <script>
+    const GRAPHQL = 'http://localhost:4000/graphql';
+    const REST = 'http://localhost:8000/api';
+
+    function hoy() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    async function cargar() {
+      try {
+        const r = await fetch(GRAPHQL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: 'query($f:String){ vuelos(fecha:$f) { hora codigo origen destino estado } }',
+            variables: { f: hoy() }
+          })
+        });
+        const d = await r.json();
+        if (d.errors) throw new Error(d.errors[0].message);
+        const filas = d.data.vuelos.map(v =>
+          `<tr class="${v.estado}"><td>${v.hora}</td><td>${v.codigo}</td><td>${v.origen}</td>
+           <td>${v.destino}</td><td>${v.estado.toUpperCase()}</td></tr>`).join('');
+        document.getElementById('vuelos').innerHTML = filas || '<tr><td colspan="5">No hay vuelos para hoy</td></tr>';
+        document.getElementById('aviso').textContent = '';
+      } catch (e) {
+        document.getElementById('aviso').textContent = 'Servicio de vuelos no disponible (' + e.message + ')';
+      }
+      document.getElementById('hora').textContent = new Date().toLocaleTimeString();
+    }
+
+    async function rastrear() {
+      const codigo = document.getElementById('codigo').value.trim();
+      const salida = document.getElementById('rastreo');
+      if (!codigo) { salida.textContent = 'Escriba el codigo de su etiqueta'; return; }
+      try {
+        const r = await fetch(REST + '/equipajes/' + encodeURIComponent(codigo) + '/rastreo', { headers: { Accept: 'application/json' } });
+        const d = await r.json();
+        salida.textContent = r.ok ? 'Vuelo ' + d.vuelo + ': su equipaje esta ' + d.estado.toUpperCase() : d.message;
+      } catch (e) {
+        salida.textContent = 'El servicio de equipajes no responde';
+      }
+    }
+
+    cargar();
+    setInterval(cargar, 10000);
+  </script>
+</body>
+</html>
