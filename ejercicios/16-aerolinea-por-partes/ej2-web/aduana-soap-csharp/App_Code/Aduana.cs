@@ -28,7 +28,7 @@ public class Aduana : System.Web.Services.WebService
             if (c == p) return new Declaracion { Permitido = false, Impuesto = 0, Observacion = "Contenido prohibido" };
         }
         if (pesoKg > 32)
-            return new Declaracion { Permitido = false, Impuesto = 0, Observacion = "Excede el peso máximo por pieza" };
+            return new Declaracion { Permitido = false, Impuesto = 0, Observacion = "Excede el peso m\u00e1ximo por pieza" };
         if (c == "electronica")
             return new Declaracion { Permitido = true, Impuesto = 50, Observacion = "Electronica: paga impuesto de Bs 50" };
         return new Declaracion { Permitido = true, Impuesto = 0, Observacion = "Sin observaciones" };
