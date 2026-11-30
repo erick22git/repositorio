@@ -142,6 +142,7 @@ GraphQL queda en el puerto 4000 y el TCP en el 5005. Node no crea tablas: las cr
 ### 6. Direcciones para los clientes
 REST: `http://localhost:8000/api` · GraphQL: `http://localhost:4000/graphql`
 
+Las columnas de la tabla `recetas` son **iguales** en Laravel y en Node (`created_at`/`updated_at` incluidos), por eso los dos trabajan sobre la misma base. Cuando Laravel emite o anula, avisa al TCP de Node con `avisar:...` (`fsockopen`).
 ## Paso a paso · versión C (todo en Laravel)
 Igual que la B, pero sin Node:
 - GraphQL: `version-c-todo-laravel/app/GraphQL/Esquema.php` + `GraphQLController` + `routes/api.php` (agrega `POST /api/graphql`).
