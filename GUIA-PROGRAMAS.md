@@ -194,6 +194,13 @@ npm run dev
 - O abrir el `.html` con doble clic (queda como `file:///...`): funciona si los servicios que llama tienen CORS (los Node de la guía lo tienen; Laravel 12 lo trae activado para `api/*`).
 - Errores de JavaScript: en el navegador `F12` → pestaña **Consola**.
 
+
+### 4.5 Leer la guía (los `.md`) como en GitHub
+- *File → Open Folder* → `C:\guia`. El repo trae `.vscode/settings.json`, que hace que **todo `.md` se abra en vista previa** (tablas, negritas, enlaces que se pueden clickear). Funciona en cualquier PC, sin internet y sin configurar nada.
+- Si pregunta "¿confías en los autores de esta carpeta?" → **Sí, confío**.
+- Volver al archivo anterior: `Alt + ←`. Ver el texto plano (para copiar código con más comodidad): clic derecho en la pestaña → *Reopen Editor With… → Text Editor*.
+- Un `.md` abierto suelto (sin abrir la carpeta): `Ctrl + Shift + V`, o `Ctrl + K` y luego `V` para verlo al lado.
+
 ---
 
 ## 5. Probar sin cliente

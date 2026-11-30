@@ -2,6 +2,8 @@
 
 Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que nunca vio la materia.
 
+> **Para leer la guía como en GitHub (sin internet):** abre VS Code → *File → Open Folder* → `C:\guia` → si pregunta "¿confías en los autores?", **Sí**. Todos los `.md` se abren ya formateados (lo hace el archivo `.vscode/settings.json` del repo) y los enlaces se pueden clickear; `Alt + ←` para volver. Si abres un `.md` suelto (sin abrir la carpeta), usa `Ctrl + Shift + V`.
+
 ## El día del examen, en 4 pasos
 | # | Qué hago | Dónde |
 |---|---|---|
