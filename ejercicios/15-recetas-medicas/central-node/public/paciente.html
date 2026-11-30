@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis recetas</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 20px auto; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; vertical-align: top; }
+    .emitida { color: green; font-weight: bold; }
+    .vendida, .anulada { color: #888; }
+    .vencida { color: red; font-weight: bold; }
+    #mensaje { font-weight: bold; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Consulta de recetas del paciente</h2>
+  CI: <input id="ci" value="1001">
+  <button onclick="consultar()">Consultar</button>
+  <div id="mensaje"></div>
+  <table>
+    <thead><tr><th>Codigo</th><th>Fecha</th><th>Vence</th><th>Diagnostico</th><th>Medicamentos</th><th>Estado</th></tr></thead>
+    <tbody id="recetas"></tbody>
+  </table>
+
+  <script>
+    const API = 'http://localhost:3000/api';
+
+    async function consultar() {
+      const ci = document.getElementById('ci').value.trim();
+      const m = document.getElementById('mensaje');
+      document.getElementById('recetas').innerHTML = '';
+      if (!ci) { m.textContent = 'Escriba su CI'; return; }
+      try {
+        const r = await fetch(API + '/recetas?ci=' + encodeURIComponent(ci), { headers: { Accept: 'application/json' } });
+        const datos = await r.json();
+        if (!r.ok) throw new Error(datos.mensaje || datos.message || ('Error ' + r.status));
+        if (datos.length === 0) { m.textContent = 'No tiene recetas registradas en el sistema'; return; }
+        m.textContent = 'Tiene ' + datos.length + ' receta(s) registrada(s)';
+        const hoy = new Date().toISOString().substring(0, 10);
+        document.getElementById('recetas').innerHTML = datos.map(x => {
+          const estado = x.estado === 'emitida' && x.fecha_vencimiento < hoy ? 'vencida' : x.estado;
+          const meds = x.medicamentos.map(md => md.nombre + ' x' + md.cantidad).join('<br>');
+          return `<tr><td>${x.codigo}</td><td>${x.fecha_emision}</td><td>${x.fecha_vencimiento}</td>
+                  <td>${x.diagnostico}</td><td>${meds}</td><td class="${estado}">${estado.toUpperCase()}</td></tr>`;
+        }).join('');
+      } catch (e) {
+        m.textContent = 'No se pudo consultar: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

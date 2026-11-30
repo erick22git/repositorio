@@ -16,6 +16,7 @@ Las [plantillas](../plantillas/README.md) son para copiar tal cual. Aquí están
 | Filtrar o borrar en GraphQL | [GraphQL](#graphql-filtrar-y-borrar) |
 | Registrar, eliminar, sumar en SOAP | [SOAP](#soap-más-operaciones) |
 | Guardar sin base de datos | [Archivo](#java-guardar-en-archivo) |
+| **Mezclar tecnologías**: Java que llama a REST con token o a GraphQL, anular si falla el pago, roles, estados, contadores por día | [Integración](#integración-lo-que-más-mezcla-el-docente) |
 
 Los fragmentos usan los nombres genéricos de las plantillas (`Recurso`, `Dato`): cámbialos por los tuyos.
 
@@ -451,3 +452,96 @@ public class GuardarEnArchivo {
     }
 }
 ```
+
+---
+
+## Integración: lo que más mezcla el docente
+
+Todo esto está **funcionando junto** en el [ejercicio 14](../ejercicios/14-aerolinea-integrado/README.md). Aquí está cada pieza suelta para copiarla a otro enunciado.
+
+| Me piden… | Pieza | Archivo |
+|---|---|---|
+| Java llama a un **REST con token** (login, Bearer, reintento si vence) | `ClienteHttp` (`login`, `pedir`) | [integracion/ClienteHttp.java](integracion/ClienteHttp.java) |
+| Java llama a **GraphQL** y revisa `errors` | `ClienteHttp.graphql`, `errorGraphQL` | [integracion/ClienteHttp.java](integracion/ClienteHttp.java) |
+| Java lee un dato del JSON **sin librerías** | `ClienteHttp.valor(json, "campo")` | [integracion/ClienteHttp.java](integracion/ClienteHttp.java) |
+| Node llama a un REST con token | `pedir(metodo, ruta, cuerpo)` | [integracion/clienteRest.js](integracion/clienteRest.js) |
+| Laravel llama a GraphQL | `graphql($query, $variables)` | [integracion/LaravelAGraphQL.php](integracion/LaravelAGraphQL.php) |
+| **JWT en Node sin librerías** (crear, verificar, middleware con roles) | `crearToken`, `verificarToken`, `conToken(['admin'])` | [integracion/jwtAMano.js](integracion/jwtAMano.js) |
+| Socket TCP en Node / en Laravel | servidor con avisos en tiempo real | [plantilla 17](../plantillas/17-socket-tcp-node/README.md), `ServidorTcp.php` del [ejercicio 15](../ejercicios/15-recetas-medicas/README.md) |
+| Varias puertas (REST, GraphQL, TCP) con **la misma regla** | una función `validar(...)` en un archivo que todos importan | `reglas.js` del [ejercicio 15](../ejercicios/15-recetas-medicas/README.md) |
+| **Roles** (solo admin, solo sistema…) en las rutas | `RolMiddleware::class . ':admin,sistema'` → 403 | [integracion/RolMiddleware.php](integracion/RolMiddleware.php) |
+
+### Cómo usar `ClienteHttp` en cualquier proyecto Java
+Copia `ClienteHttp.java` al proyecto de NetBeans (no necesita jars).
+```java
+ClienteHttp api = new ClienteHttp("http://localhost:8000/api", "sistema@aeropuerto.bo", "password");
+// si el login no usa "email": new ClienteHttp(url, "matricula", "MED-100", "123456")
+ClienteHttp.Respuesta r = api.pedir("POST", "/pasajeros", "{\"ci\":\"1001\",\"vuelo\":\"OB-101\"}");
+if (r.codigo == 201) System.out.println("id = " + r.valor("id"));
+else if (r.codigo == 422) System.out.println("rechazado: " + r.valor("message"));
+
+ClienteHttp.Respuesta g = ClienteHttp.graphql("http://localhost:4000/graphql",
+        "{ vuelo(codigo: \"OB-101\") { precio disponibles } }");
+if (ClienteHttp.errorGraphQL(g.cuerpo) != null) System.out.println("no existe");
+else System.out.println(g.valor("precio"));
+```
+`pedir` hace login solo la primera vez y vuelve a hacer login si recibe 401 (token vencido).
+
+### Anular si un paso posterior falla (compensación)
+Cuando hay que **registrar en un servicio y después cobrar en otro**, el orden es:
+```text
+1. Registrar como "pendiente"   (POST)       -> guardo el id
+2. Cobrar                       (RMI / SOAP / REST)
+3a. Si se aprobó:  confirmar     (PUT  .../{id}/confirmar)
+3b. Si se rechazó: anular        (DELETE .../{id})   <- para no dejar basura
+```
+Así, si el banco rechaza o está apagado, el pasajero (o pedido, o reserva) **no queda registrado**. En el servidor, `DELETE` solo acepta registros `pendiente` (si no, 409). Código: `Aerolinea.ComprarPasaje` y `PasajeroController@destroy` del ejercicio 14.
+
+### Contar cosas por día (límite de intentos, máximo de cobros)
+```java
+static final Map<String, Integer> cobrosHoy = new HashMap<>();
+
+String clave = ci + "|" + java.time.LocalDate.now();
+int cantidad = cobrosHoy.getOrDefault(clave, 0);
+cobrosHoy.put(clave, cantidad + 1);
+if (cantidad >= 3) return "alto";
+```
+Al cambiar el día, la clave es otra y el conteo empieza de cero. Para **sumar montos** por día: `Map<String, Double>` con `getOrDefault(clave, 0.0) + monto`.
+
+### Códigos correlativos (C-0001, R-0001, T-0001)
+```java
+private int correlativo = 0;
+...
+correlativo++;
+String codigo = String.format("R-%04d", correlativo);
+```
+Si el método es `synchronized`, dos clientes nunca reciben el mismo código. En Laravel: `'R-' . str_pad(Modelo::count() + 1, 4, '0', STR_PAD_LEFT)`.
+
+### Dos servidores RMI que se llaman entre sí
+Cada uno con **su propio puerto de registro** (1099 y 1100). El que llama hace `lookup` como cualquier cliente:
+```java
+IBanco banco = (IBanco) LocateRegistry.getRegistry("localhost", 1100).lookup("Banco");
+Pago p = banco.Cobrar(ci, monto);
+```
+La interfaz `IBanco` y la clase `Pago` deben estar en el proyecto de **los dos**. Si el banco está apagado, el `lookup` lanza excepción → `"Servicio BANCO no disponible"`.
+
+### "Servicio X no disponible" en sockets (sin quedarse colgado)
+```java
+Socket s = new Socket();
+s.connect(new InetSocketAddress("localhost", 5002), 3000);
+s.setSoTimeout(3000);
+```
+En UDP: `socket.setSoTimeout(3000)` antes del `receive`; si no responde lanza `SocketTimeoutException`.
+
+### El último asiento (concurrencia)
+Si todo el proceso de compra está en un método `synchronized` del servidor RMI, dos clientes que compran a la vez se atienden **uno después del otro**: el segundo ve 0 disponibles y recibe "Asientos insuficientes".
+
+### Estados que solo avanzan (máquina de estados)
+```javascript
+const SIGUIENTES = { programado: ['abordando', 'cancelado'], abordando: ['despegado', 'cancelado'], despegado: [], cancelado: [] };
+if (!SIGUIENTES[actual].includes(nuevo)) throw new Error('No se puede pasar de ' + actual + ' a ' + nuevo);
+```
+En Laravel es igual con un arreglo: `$siguientes = ['pendiente' => ['confirmado', 'anulado'], ...]` y `in_array($nuevo, $siguientes[$actual])` → si no, 422.
+
+### Un servidor que publica en JGroups y también guarda el estado
+Si un servidor (RMI, por ejemplo) envía avisos a un grupo **y puede ser el coordinador**, debe implementar `Receiver` con `getState`/`setState`, o el nodo que llega tarde no recibe nada. Ver `Aerolinea.java` del ejercicio 14 o `Multas.java` del ejercicio 13.

@@ -10,7 +10,7 @@ Todo para copiar, pegar, ejecutar y **defender**. Está pensada para alguien que
 | 3 | Leer el enunciado, dibujar y decidir **por dónde empiezo** | [COMO-RESOLVER.md](COMO-RESOLVER.md) (examen de todos los temas: [aquí](COMO-RESOLVER.md#examen-de-todos-los-temas-por-dónde-empiezo)) |
 | 4 | Abrir el ejercicio parecido (tabla de abajo) y ver **en qué programa** va cada parte | [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) · cada ejercicio tiene su tabla "¿En qué programa hago cada parte?" |
 
-Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 · biblioteca](ejercicios/13-integrador-biblioteca/README.md).
+Finales reales resueltos: [recetas médicas (ejercicio 15)](ejercicios/15-recetas-medicas/README.md) y [tours (ejercicio 2 v2)](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude). Examen **mezclado** resuelto: [ejercicio 14 · aerolínea](ejercicios/14-aerolinea-integrado/README.md). Otro con todos los temas: [ejercicio 13 · biblioteca](ejercicios/13-integrador-biblioteca/README.md). Enunciados en PDF para practicar: [examenes-de-practica](examenes-de-practica/README.md).
 
 ## ¿Primera vez? Sigue este camino
 1. [Preparar la computadora](00-preparacion/README.md) y ver [qué programa se usa para cada cosa](GUIA-PROGRAMAS.md).
@@ -36,7 +36,13 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 
 | Si el enunciado dice | Plantilla | Ejercicio parecido |
 |---|---|---|
-| **Todos los temas en un solo enunciado** | — | [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| Un **"Central"** con REST + GraphQL + socket TCP (final de recetas) | [17 TCP en Node](plantillas/17-socket-tcp-node/README.md) | [15 recetas](ejercicios/15-recetas-medicas/README.md) |
+| El enunciado **no dice en qué lenguaje** | [COMO-RESOLVER: elegir tecnología](COMO-RESOLVER.md#paso-15--si-el-enunciado-no-dice-la-tecnología) | [15](ejercicios/15-recetas-medicas/README.md) |
+| **Todos los temas en un solo enunciado** | — | [14 aerolínea](ejercicios/14-aerolinea-integrado/README.md), [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| Java (RMI) que llama a un **REST con token** o a **GraphQL** | [lógica: integración](logica/README.md#integración-lo-que-más-mezcla-el-docente) (`ClienteHttp.java`) | [14](ejercicios/14-aerolinea-integrado/README.md), [13](ejercicios/13-integrador-biblioteca/README.md) |
+| "si el pago se rechaza, anular" / "no dejar registros a medias" | [compensación](logica/README.md#anular-si-un-paso-posterior-falla-compensación) | [14](ejercicios/14-aerolinea-integrado/README.md) |
+| Un servidor RMI que llama a **otro** servidor RMI | [dos servidores RMI](logica/README.md#dos-servidores-rmi-que-se-llaman-entre-sí) | [14](ejercicios/14-aerolinea-integrado/README.md), [2 v2](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude) |
+| "estados", "solo puede pasar de X a Y" | [máquina de estados](logica/README.md#estados-que-solo-avanzan-máquina-de-estados) | [14](ejercicios/14-aerolinea-integrado/README.md), [11](ejercicios/11-inscripciones/README.md) |
 | "socket", "TCP", "puerto", "protocolo" | [01 Socket TCP](plantillas/01-socket-tcp-java/README.md) | [1](ejercicios/1-sockets/README.md), [13](ejercicios/13-integrador-biblioteca/README.md) |
 | "UDP", "datagrama" | [02 Socket UDP](plantillas/02-socket-udp-java/README.md) | [1 v6](ejercicios/1-sockets/README.md#versión-6--udp-antifraude), [13](ejercicios/13-integrador-biblioteca/README.md) |
 | "RMI", "invocación remota", "interfaz remota" | [03 RMI](plantillas/03-rmi-java/README.md) | [2](ejercicios/2-rmi-sockets/README.md) |
@@ -46,7 +52,7 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 | "token", "JWT", "login", "protegido" | [07 JWT](plantillas/07-jwt-laravel/README.md) | [3](ejercicios/3-pago-en-linea/README.md), [5](ejercicios/5-reservas-hotel/README.md), [9](ejercicios/9-transporte/README.md) (a mano), [10](ejercicios/10-clinica/README.md) (firebase), [12](ejercicios/12-elecciones/README.md) (roles, 403) |
 | "GraphQL", "query", "mutation", "Node" | [08 GraphQL](plantillas/08-graphql-node/README.md) | [4](ejercicios/4-multas/README.md), [5](ejercicios/5-reservas-hotel/README.md), [10](ejercicios/10-clinica/README.md) |
 | "REST en Node", "Express" | [13 REST Node](plantillas/13-rest-node/README.md) | [8](ejercicios/8-cotizaciones/README.md), [11](ejercicios/11-inscripciones/README.md) |
-| "roles", "solo el admin", "403" | [07 JWT](plantillas/07-jwt-laravel/README.md) | [12](ejercicios/12-elecciones/README.md) |
+| "roles", "solo el admin", "403" | [07 JWT](plantillas/07-jwt-laravel/README.md), [RolMiddleware](logica/integracion/RolMiddleware.php) | [12](ejercicios/12-elecciones/README.md), [14](ejercicios/14-aerolinea-integrado/README.md) |
 | "reporte", "resultados", "porcentaje" desde otro servicio | [08 GraphQL](plantillas/08-graphql-node/README.md) | [12](ejercicios/12-elecciones/README.md) |
 | "GraphQL en Laravel" | [14 GraphQL Laravel](plantillas/14-graphql-laravel/README.md) | [8](ejercicios/8-cotizaciones/README.md), [11](ejercicios/11-inscripciones/README.md) |
 | "SOAP en Java" | [15 SOAP Java](plantillas/15-soap-java/README.md) | [8](ejercicios/8-cotizaciones/README.md) |
@@ -73,6 +79,8 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 | 11 | [Inscripción de materias](ejercicios/11-inscripciones/README.md) | GraphQL Laravel que llama a REST Node · cupo, deudas, máximo de materias | GraphQL Laravel, REST Node, web |
 | 12 | [Cómputo electoral](ejercicios/12-elecciones/README.md) | `elecicion-api` del docente con roles · actas · resultados y segunda vuelta | REST+JWT+roles, GraphQL Node (misma BD), web |
 | 13 | [Biblioteca: integrador de todos los temas](ejercicios/13-integrador-biblioteca/README.md) | carnets · bitácora · multas · avisos · libros con ISBN · préstamos · catálogo | TCP, UDP, RMI, JGroups, REST+JWT+roles, SOAP, GraphQL, Java, web |
+| 14 | [Aerolínea: examen final integrado](ejercicios/14-aerolinea-integrado/README.md) | Java llama a GraphQL y REST con token · anulación si el banco rechaza · 2 RMI · roles · estados · antifraude por día | RMI, TCP, UDP, JGroups, GraphQL, REST+JWT+roles, SOAP, Forms, web |
+| 15 | [Recetas médicas (final real)](ejercicios/15-recetas-medicas/README.md) | Central con REST + GraphQL + TCP · SEGIP SOAP · médico Forms · farmacia con avisos en tiempo real · paciente web · 3 versiones (Node, Laravel+Node, Laravel) | SOAP, REST+JWT, GraphQL, TCP, Forms, Java, web |
 
 ## Otras secciones
 
@@ -84,6 +92,7 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 | [defensa.md](defensa.md) | Preguntas probables y cómo contestarlas |
 | [errores.md](errores.md) | "Me sale este error" → solución |
 | [COMO-RESOLVER.md](COMO-RESOLVER.md) | Receta paso a paso para cualquier enunciado y orden para un examen de todos los temas |
+| [examenes-de-practica](examenes-de-practica/README.md) | Enunciados en PDF con formato del docente, para practicar con tiempo |
 | [GUIA-PROGRAMAS.md](GUIA-PROGRAMAS.md) | NetBeans, Visual Studio (morado), VS Code (azul), XAMPP, Postman y SoapUI clic por clic |
 | [INFORME-REVISION.md](INFORME-REVISION.md) | Qué se revisó, corrigió y agregó |
 | [COMO-COLABORAR.md](COMO-COLABORAR.md) | Reglas para aumentar o corregir, y cómo debe leer una IA este repositorio |
@@ -98,11 +107,12 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 | RMI | 1099 (segundo registro: 1100) |
 | Laravel | 8000 (otros: 8001, 8002) |
 | GraphQL (Node) | 4000 |
-| REST en Node | 3000 |
+| REST en Node | 3000 (en el ejercicio 15 el "Central" pone REST y GraphQL juntos en el 3000) |
+| Socket TCP en Node (ejercicio 15) | 5005 |
 | SOAP en Java | 8086 |
 | Login ATC / REST en Java | 8083 / 8085 |
 | MySQL (XAMPP) | 3306 |
-| SOAP (Visual Studio) | lo elige Visual Studio: míralo en la barra del navegador |
+| SOAP (Visual Studio) | lo elige Visual Studio: míralo en la barra del navegador; la guía lo fija en **51305** |
 
 ## De dónde sale cada cosa
 
@@ -118,5 +128,5 @@ Ejemplo de examen con **todos los temas** resuelto paso a paso: [ejercicio 13 ·
 - **Siguiendo la guía desde cero**, copiando solo de los `.md`: ejercicios 1 al 7 (con las versiones de 2, 3, 5 y 6; todas las de 1 y 7) y plantillas 01 a 04, 06 a 09. Los comandos que descargan de internet (`composer`, `laravel new`) no se probaron en esa pasada: se partió de un proyecto base ya preparado.
 - **SOAP C#**: probado con Mono y un servidor de prueba, **no** con Visual Studio / IIS Express.
 - **Windows Forms C#**: solo se comprobó que **compila**; no se abrió la ventana.
-- **Agregado en la revisión** (ver [INFORME-REVISION.md](INFORME-REVISION.md)): plantillas 13, 14, 15 y ejercicios 8 a 13, v0 del 6 y v4 del 7 **se ejecutaron** (las páginas web de 11 y 12 con un navegador real; en el 13 se corrieron juntos TCP, UDP, RMI, JGroups con 3 nodos, Laravel, SOAP en Java y GraphQL) (Laravel con SQLite, Node 22, Java 21; el SOAP Java se probó con un cliente SOAP real). Las bases de `sin-internet` se armaron y probaron. Los proyectos de Visual Studio (plantilla 16 y `proyecto-vs` de 9 y 10) **no se compilaron** (no hay compilador de C# en Linux).
+- **Agregado en la revisión** (ver [INFORME-REVISION.md](INFORME-REVISION.md)): plantillas 13, 14, 15 y ejercicios 8 a 15, v0 del 6 y v4 del 7 **se ejecutaron** (las páginas web de 11 y 12 con un navegador real; en el 13 se corrieron juntos TCP, UDP, RMI, JGroups con 3 nodos, Laravel, SOAP en Java y GraphQL) (Laravel con SQLite, Node 22, Java 21; el SOAP Java se probó con un cliente SOAP real). Las bases de `sin-internet` se armaron y probaron. Los proyectos de Visual Studio (plantilla 16 y `proyecto-vs` de 9 y 10) **no se compilaron** (no hay compilador de C# en Linux).
 - **No probado**: los menús de Visual Studio, NetBeans y XAMPP en Windows, los `.bat`, dos computadoras en red y Laravel 13. Ensáyalo en la PC donde vas a rendir **antes** del examen.

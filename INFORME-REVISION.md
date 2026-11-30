@@ -71,3 +71,22 @@ Cada carpeta nueva tiene su README con: enunciado, dibujo, orden de arranque, co
 | `defensa.md` | Preguntas de integración entre servicios (409 contra 422, servicio caído, misma base, PHP con sockets, SOAP sin `SoapClient`) |
 | Revisión de código | Se compilaron **todas** las carpetas Java del repositorio (31, todas bien), `node --check` a todos los `.js` y `php -l` a todos los `.php` (solo fallan los fragmentos de `logica/` y `variantes/`, que son pedazos para pegar dentro de una clase, a propósito) |
 | Correcciones | Título de `COMO-COLABORAR.md` (tenía una URL pegada) y una línea "si" suelta en el ejercicio 7 |
+
+## 6. Tercera revisión (examen mezclado)
+
+| Qué | Detalle |
+|---|---|
+| `ejercicios/14-aerolinea-integrado` (nuevo) | El examen en formato del final (un solo sistema): Java RMI que llama a TCP, a **GraphQL** y a un **REST con token**, dos servidores RMI (1099 y 1100), Antifraude UDP que cuenta cobros por día, **anulación** si el banco rechaza, JGroups con estado, Laravel con `RolMiddleware` (403) que consume SOAP, GraphQL Node que llama al REST con token y estados que solo avanzan, Forms y pantalla web. **Probado todo junto** (13 casos del cliente, mostrador que llega tarde, servicios apagados) menos el C#. Incluye variantes paso a paso |
+| `logica/integracion` (nuevo) | `ClienteHttp.java` (Java → REST con login y token, Java → GraphQL, leer JSON sin librerías), `RolMiddleware.php`, `clienteRest.js` (Node → REST con token), `LaravelAGraphQL.php`; sección "Integración" en `logica/README.md` con compensación, contadores por día, correlativos, dos RMI, timeouts, concurrencia, estados y JGroups con estado |
+| `examenes-de-practica` (nuevo) | Dos enunciados en PDF con formato del docente y a dónde ver la solución |
+
+## 7. Cuarta revisión (final de recetas médicas)
+
+| Qué | Detalle |
+|---|---|
+| `ejercicios/15-recetas-medicas` (nuevo) | Final real de un semestre anterior resuelto en **3 versiones** (todo Node; REST Laravel + GraphQL/TCP Node; todo Laravel con TCP por `artisan`), SEGIP SOAP en C# y en Java, médico en Forms (SOAP + REST con JWT), farmacia en Forms y en Java (GraphQL + TCP con avisos en tiempo real), paciente web. Probadas las 3 versiones y los clientes Java y web |
+| `plantillas/17-socket-tcp-node` (nueva) | Servidor TCP en Node con avisos en tiempo real y cliente |
+| `logica/integracion/jwtAMano.js` | JWT en Node sin `jsonwebtoken` (no está en la base sin internet) con middleware de roles |
+| `COMO-RESOLVER.md` | "Si el enunciado no dice la tecnología": qué elegir para cada cosa y cómo son los finales del docente |
+| `examenes-de-practica/03-recetas-medicas.pdf` | El enunciado original |
+| `ClienteHttp.java` | Ahora acepta login con otro campo (`matricula`) además de `email` |

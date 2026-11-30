@@ -22,6 +22,7 @@ Cada plantilla **ya funciona tal cual**. Donde dice `AQUI LOGICA` va lo propio d
 | 14 | [GraphQL en Laravel](14-graphql-laravel/README.md) | PHP / Laravel + webonyx |
 | 15 | [SOAP en Java](15-soap-java/README.md) | Java (sin librerías) |
 | 16 | [Proyectos de Visual Studio listos](16-proyectos-visual-studio/README.md) | C# (.sln) |
+| 17 | [Socket TCP en Node (con avisos en tiempo real)](17-socket-tcp-node/README.md) | Node (`net`) |
 
 ## Cambiar el nombre genérico "Recurso" por el de tu examen
 

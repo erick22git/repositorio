@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vuelos del dia</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; background: #111; color: #eee; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #555; padding: 8px; text-align: left; }
+    .cancelado { color: #ff5c5c; font-weight: bold; }
+    .despegado { color: #888; }
+    #aviso { color: #ffb84d; font-weight: bold; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Salidas - Aeropuerto</h2>
+  <div id="aviso"></div>
+  <table>
+    <thead><tr><th>Hora</th><th>Vuelo</th><th>Ruta</th><th>Disponibles</th><th>Estado</th></tr></thead>
+    <tbody id="vuelos"></tbody>
+  </table>
+  <p>Actualizado: <span id="hora">-</span></p>
+
+  <script>
+    const GRAPHQL = 'http://localhost:4000/graphql';
+
+    async function cargar() {
+      try {
+        const r = await fetch(GRAPHQL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: '{ vuelos { hora codigo ruta disponibles estado } }' })
+        });
+        const d = await r.json();
+        if (d.errors) throw new Error(d.errors[0].message);
+        document.getElementById('vuelos').innerHTML = d.data.vuelos.map(v =>
+          `<tr class="${v.estado}"><td>${v.hora}</td><td>${v.codigo}</td><td>${v.ruta}</td>
+           <td>${v.estado === 'programado' ? v.disponibles : '-'}</td><td>${v.estado.toUpperCase()}</td></tr>`).join('');
+        document.getElementById('aviso').textContent = '';
+      } catch (e) {
+        document.getElementById('aviso').textContent = 'Servicio de vuelos no disponible (' + e.message + ')';
+      }
+      document.getElementById('hora').textContent = new Date().toLocaleTimeString();
+    }
+
+    cargar();
+    setInterval(cargar, 10000);
+  </script>
+</body>
+</html>

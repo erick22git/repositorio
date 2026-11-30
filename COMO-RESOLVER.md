@@ -28,9 +28,36 @@ Por cada caja, responde:
 | ¿Está protegido? (JWT, roles) | "solo admin crea → 403" |
 | ¿Qué reglas de negocio? | "no repetir", "no pasar el cupo", "saldo suficiente" |
 
+## Paso 1.5 · Si el enunciado NO dice la tecnología
+El docente a veces dibuja **íconos** (médico, farmacia, "Central") y dice el **protocolo** (SOAP, REST, GraphQL, socket) pero **no el lenguaje**. Entonces eliges tú, **lo escribes al inicio de tu entrega** y lo defiendes. Elige lo que te salga más rápido:
+
+| El enunciado dice… | Elige (por defecto) | Alternativa | Ejemplo resuelto |
+|---|---|---|---|
+| "servicio SOAP" | **C# ASMX** (es lo que usa el docente) | Java sin librerías ([plantilla 15](plantillas/15-soap-java/README.md)) | [15](ejercicios/15-recetas-medicas/README.md), [14](ejercicios/14-aerolinea-integrado/README.md) |
+| "servicio REST" | **Laravel** (el docente lo usa en clase) | Node + Express ([plantilla 13](plantillas/13-rest-node/README.md)) | [9](ejercicios/9-transporte/README.md), [12](ejercicios/12-elecciones/README.md) |
+| "GraphQL" | **Node** (`express-graphql`) | Laravel + webonyx ([plantilla 14](plantillas/14-graphql-laravel/README.md)) | [10](ejercicios/10-clinica/README.md), [11](ejercicios/11-inscripciones/README.md) |
+| "socket TCP / UDP" entre programas Java o en los parciales | **Java** | — | [1](ejercicios/1-sockets/README.md), [13](ejercicios/13-integrador-biblioteca/README.md) |
+| "socket TCP" **dentro** de un servidor que también tiene REST/GraphQL | **Node** (`net`, mismo proceso y misma base) | Laravel (`php artisan` con `stream_socket_server`) | [15](ejercicios/15-recetas-medicas/README.md), [plantilla 17](plantillas/17-socket-tcp-node/README.md) |
+| "RMI", "JGroups" | **Java** (no hay otra) | — | [2](ejercicios/2-rmi-sockets/README.md), [7](ejercicios/7-jgroups/README.md) |
+| "cliente de escritorio", "módulo", "Forms" | **C# Windows Forms** | Java de consola o Swing | [9](ejercicios/9-transporte/README.md), [15](ejercicios/15-recetas-medicas/README.md) |
+| "cliente web", "el paciente consulta" | **HTML + JS** servido por el mismo backend | — | [11](ejercicios/11-inscripciones/README.md), [15](ejercicios/15-recetas-medicas/README.md) |
+| Un cliente que necesita **socket** | **Java o C#** (el navegador **no** abre sockets TCP) | — | farmacia del [15](ejercicios/15-recetas-medicas/README.md) |
+| "segura", "autorizado" | **JWT** (login + middleware) y, si hay varios tipos de usuario, **roles** (403) | — | [12](ejercicios/12-elecciones/README.md), [14](ejercicios/14-aerolinea-integrado/README.md) |
+| Un "Central" con REST + GraphQL + TCP | **Todo en un solo Node** (una base, una regla compartida) | REST en Laravel + resto en Node sobre la misma base | [15](ejercicios/15-recetas-medicas/README.md) (versiones A, B y C) |
+
+Las reglas que el enunciado da "en palabras" (existe, es de ese paciente, no fue usada, vencida) se escriben **una sola vez** en una función (`validar`) que usan todas las puertas (GraphQL, TCP, REST), para que respondan el mismo mensaje.
+
+### Cómo son los finales del docente (los que conocemos)
+| Final | Estilo | Resuelto en |
+|---|---|---|
+| Venta de tours (semestre pasado) | Diagrama de cajas, **solo Java**: RMI + TCP + RMI + UDP, clases `Pago`/`Voucher`, motivos exactos | [Ejercicio 2, versión 2](ejercicios/2-rmi-sockets/README.md#versión-2--turismo-operadora-migración-banco-y-antifraude) |
+| Recetas médicas (semestre anterior) | Íconos, **servicios web**: SOAP + REST + GraphQL + TCP en un "Central", Forms y web | [Ejercicio 15](ejercicios/15-recetas-medicas/README.md) |
+| Lo que dijo para este final | "REST, GraphQL en Node, C# conectándose a REST y a GraphQL, todas las posibilidades" | [14](ejercicios/14-aerolinea-integrado/README.md) (mezcla los dos estilos), [10](ejercicios/10-clinica/README.md) |
+
 ## Paso 2 · Buscar el ejercicio más parecido
 | Lo que dibujaste se parece a… | Abre |
 |---|---|
+| Un "Central" con REST + GraphQL + socket TCP, médico/farmacia/paciente | [15 recetas](ejercicios/15-recetas-medicas/README.md) |
 | Cliente → **un** REST con login | [9 transporte](ejercicios/9-transporte/README.md) (JWT a mano) · [12 elecciones](ejercicios/12-elecciones/README.md) (firebase + roles) |
 | GraphQL **Node** → REST **Laravel** con token, cliente C# | [10 clínica](ejercicios/10-clinica/README.md) |
 | GraphQL **Laravel** → REST **Node**, cliente web | [11 inscripciones](ejercicios/11-inscripciones/README.md) |
@@ -39,7 +66,8 @@ Por cada caja, responde:
 | SOAP en **Java**, GraphQL en Laravel, REST en Node | [8 cotizaciones](ejercicios/8-cotizaciones/README.md) |
 | SOAP + REST + GraphQL + web + Forms todo junto | [4 multas](ejercicios/4-multas/README.md), [5 hotel](ejercicios/5-reservas-hotel/README.md) |
 | Sockets / RMI / JGroups | [1](ejercicios/1-sockets/README.md), [2](ejercicios/2-rmi-sockets/README.md), [3](ejercicios/3-pago-en-linea/README.md), [7](ejercicios/7-jgroups/README.md) |
-| **Todos los temas juntos** (TCP, UDP, RMI, JGroups, REST+JWT, GraphQL, SOAP, clientes) | [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| **Todos los temas juntos** (TCP, UDP, RMI, JGroups, REST+JWT, GraphQL, SOAP, clientes) | [14 aerolínea](ejercicios/14-aerolinea-integrado/README.md) (mezclado como el final), [13 biblioteca](ejercicios/13-integrador-biblioteca/README.md) |
+| Java que llama a REST con token / GraphQL, anular si falla, roles, estados | [lógica: integración](logica/README.md#integración-lo-que-más-mezcla-el-docente) |
 
 Si no hay uno igual: arma cada caja con su **plantilla** (tabla del [índice](README.md#me-piden--voy-a)).
 
@@ -77,7 +105,7 @@ Ejemplos de cada uno ya resueltos: cupo → [11](ejercicios/11-inscripciones/REA
 
 ## Examen de TODOS los temas: ¿por dónde empiezo?
 
-Ejemplo completo resuelto con este orden: [ejercicio 13 (biblioteca)](ejercicios/13-integrador-biblioteca/README.md).
+Ejemplos completos resueltos con este orden: [ejercicio 14 (aerolínea, mezclado como el final)](ejercicios/14-aerolinea-integrado/README.md#por-dónde-empiezo-orden-en-el-examen) y [ejercicio 13 (biblioteca)](ejercicios/13-integrador-biblioteca/README.md).
 
 ### Regla 1 · Separa el examen en dos bloques que no dependen entre sí
 | Bloque | Temas | Programa |
