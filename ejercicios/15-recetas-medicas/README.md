@@ -90,12 +90,57 @@ Crea las tablas, los médicos `MED-100` y `MED-200` (clave `123456`) y la receta
 **Paciente:** `http://localhost:3000/paciente.html`.
 
 ## Paso a paso · versión B (REST en Laravel + GraphQL y TCP en Node)
-1. `nuevo-laravel.bat central-rest`, `.env` con `DB_DATABASE=bd_recetas`.
-2. `php artisan install:api`, `make:migration add_medico_to_users_table --table=users`, `make:model Receta -m`, `make:controller RecetaController`, `make:controller LoginController`, `make:middleware JwtMiddleware`; pegar los archivos de `version-b-laravel-rest`; `migrate:fresh --seed`; `serve`.
-3. `nuevo-node.bat central-graphql`; copiar `database.js`, `jwt.js`, `avisos.js`, `reglas.js`, `schema.js`, `tcp.js`, `server-sin-rest.js`; `node server-sin-rest.js` (GraphQL en **4000**, TCP en 5005, **sin** crear tablas: las crea Laravel).
-4. En los clientes cambia: REST → `http://localhost:8000/api`, GraphQL → `http://localhost:4000/graphql`.
+Las marcas: **[INGE]** está en la hoja de comandos del docente; **[EXTRA]** es de esta guía.
 
-Las columnas de la tabla `recetas` son **iguales** en Laravel y en Node (`created_at`/`updated_at` incluidos), por eso los dos trabajan sobre la misma base. Cuando Laravel emite o anula, avisa al TCP de Node con `avisar:...` (`fsockopen`).
+### 1. Crear Laravel (sin internet) [EXTRA]
+```bat
+C:\guia\00-preparacion\sin-internet\nuevo-laravel.bat central-rest
+cd C:\examen\central-rest
+code .
+```
+En XAMPP enciende Apache y MySQL, crea la base `bd_recetas` y en `.env` pon `DB_DATABASE=bd_recetas`.
+
+### 2. Comandos, en este orden [INGE]
+```bat
+php artisan install:api
+php artisan make:model Receta -msfc --api
+php artisan make:controller LoginController
+php artisan make:middleware JwtMiddleware
+```
+Si `install:api` pregunta por las migraciones, responde `no`.
+
+### 3. Pegar el código
+Abre `database/migrations/0001_01_01_000000_create_users_table.php` y, dentro de `Schema::create('users'`, debajo de `$table->id();`, agrega:
+```php
+$table->string('matricula', 20)->nullable()->unique();
+$table->string('role')->default('medico');
+```
+Con esto **no** se usa el archivo `add_medico_to_users_table` de `version-b-laravel-rest`.
+
+Copia los demás archivos de `version-b-laravel-rest`: la migración de recetas (dentro de la que creó artisan), `Receta.php`, `RecetaController.php`, `LoginController.php`, `JwtMiddleware.php`, `DatabaseSeeder.php` y `routes/api.php`.
+
+### 4. Crear tablas y levantar [INGE]
+```bat
+php artisan migrate:fresh --seed
+php artisan route:list --path=api
+php artisan serve
+```
+
+### 5. GraphQL y TCP en Node
+```bat
+C:\guia\00-preparacion\sin-internet\nuevo-node.bat central-graphql
+cd C:\examen\central-graphql
+```
+Copia de `central-node`: `database.js`, `jwt.js`, `avisos.js`, `reglas.js`, `schema.js`, `tcp.js` y `server-sin-rest.js`. **Renombra `server-sin-rest.js` a `server.js`** y ejecuta:
+```bat
+node server.js
+```
+GraphQL queda en el puerto 4000 y el TCP en el 5005. Node no crea tablas: las crea Laravel.
+
+> Con la base sin internet usa `node server.js` y no `npm run dev`.
+
+### 6. Direcciones para los clientes
+REST: `http://localhost:8000/api` · GraphQL: `http://localhost:4000/graphql`
 
 ## Paso a paso · versión C (todo en Laravel)
 Igual que la B, pero sin Node:
