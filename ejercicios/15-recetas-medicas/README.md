@@ -90,6 +90,8 @@ Crea las tablas, los médicos `MED-100` y `MED-200` (clave `123456`) y la receta
 **Paciente:** `http://localhost:3000/paciente.html`.
 
 ## Paso a paso · versión B (REST en Laravel + GraphQL y TCP en Node)
+> **Antes de elegir esta versión:** ejecuta `php -v`. Laravel necesita **PHP 8.2 o más**. Si sale 8.1 o menos, usa la **versión A** (todo en Node).
+
 Las marcas: **[INGE]** está en la hoja de comandos del docente; **[EXTRA]** es de esta guía.
 
 ### 1. Crear Laravel (sin internet) [EXTRA]
@@ -137,7 +139,7 @@ node server.js
 ```
 GraphQL queda en el puerto 4000 y el TCP en el 5005. Node no crea tablas: las crea Laravel.
 
-> Con la base sin internet usa `node server.js` y no `npm run dev`.
+> `npm run dev` funciona si creaste el proyecto con `nuevo-node.bat`. Si extrajiste el ZIP a mano, usa `node server.js`.
 
 ### 6. Direcciones para los clientes
 REST: `http://localhost:8000/api` · GraphQL: `http://localhost:4000/graphql`
